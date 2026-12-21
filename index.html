@@ -2,82 +2,135 @@
 <html lang="ky">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Тавап дубалары</title>
-<meta name="claude:search" content="Тавап учурунда окула турган дубалардын 7 айлампага бөлүнгөн тартиби: Аллахты улуктоо, салават, өзүбүз, ата-эне, туугандар, үммөт жана истигфар үчүн. Каабанын тегерегинде айланган анимация, араб тексти, кыргызча окулушу жана мааниси. Ата-эненин жана туугандардын аттарын жазып, жеке дубага кошсо болот.">
+<meta name="claude:search" content="Тавап учурунда телефондон окула турган дубалардын 7 айлампага бөлүнгөн тартиби: Аллахты улуктоо, салават, өзүбүз, ата-эне, туугандар, үммөт жана истигфар үчүн. Каабанын тегерегинде айланган анимация, араб тексти, кыргызча окулушу жана мааниси, төмөнкү баскыч жана сүрүү менен айлампа алмаштыруу. Ата-эненин жана туугандардын аттарын жазып, жеке дубага кошсо болот.">
+<meta name="theme-color" content="#0c0d0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Тавап">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#101110);--ink:light-dark(#161616,#ecebe6);--mute:light-dark(#5b5a55,#a9a7a0);--card:light-dark(#fff,#1a1b1a);--line:light-dark(#e6e2d8,#2c2d2b);--gold:#c99a35;--goldt:light-dark(#8a6414,#e0bb68);--night:#0c0d0d;--fs:1}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#101110);--ink:light-dark(#161616,#ecebe6);--mute:light-dark(#57564f,#aeaca4);--card:light-dark(#fff,#1a1b1a);--soft:light-dark(#f3f0e7,#161714);--line:light-dark(#e6e2d8,#2c2d2b);--gold:#c99a35;--goldt:light-dark(#8a6414,#e0bb68);--night:#0c0d0d;--fs:1;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + var(--sb))}
+.pad{padding-left:max(16px,4vw,var(--sl));padding-right:max(16px,4vw,var(--sr))}
 .wrap{max-width:1240px;margin:0 auto}
-header{background:var(--night);color:#f3efe4}
-h1{font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px}
-header p{margin:0;max-width:62ch;color:#cfc9b8}
-.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:22px;padding-bottom:4px;scroll-snap-type:x mandatory}
-.tabs button{flex:none;scroll-snap-align:start;min-height:48px;padding:6px 14px;border-radius:999px;border:1px solid #3b3a35;background:#181918;color:#f3efe4;font:600 15px Manrope,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
-.tabs button b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2b2a26;font-size:14px}
-.tabs button[aria-selected=true]{background:var(--gold);color:#141414;border-color:var(--gold)}
-.tabs button[aria-selected=true] b{background:#141414;color:var(--gold)}
-.tabs button.done b{background:#5a4a20;color:#f3efe4}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-main{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.stage{position:sticky;top:16px}}
-.stage{text-align:center}
-svg#k{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
-.now{margin:6px auto 0;max-width:520px;min-height:76px;border-radius:14px;padding:10px 14px;background:var(--card);border:1px solid var(--line);font-size:15px;transition:background .4s}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+header{background:var(--night);color:#f3efe4;padding-top:max(18px,env(safe-area-inset-top,0px));padding-bottom:6px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-weight:800;font-size:clamp(26px,6vw,46px);line-height:1.05;margin:0}
+.chip.inst{background:var(--gold);color:#141414;border-color:var(--gold);cursor:pointer;font-weight:800}
+.chip{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #3b3a35;color:#f3efe4;text-decoration:none;font-weight:600;font-size:15px}
+header p{margin:8px 0 0;color:#cfc9b8;font-size:15px;max-width:60ch}
+
+.dots{position:sticky;top:0;z-index:5;background:var(--night);padding-top:10px;padding-bottom:10px;box-shadow:0 6px 14px -10px #000}
+.dots div{display:flex;gap:6px;justify-content:space-between;max-width:1240px;margin:0 auto}
+.dots button{flex:1 1 0;min-height:46px;border-radius:14px;border:1px solid #34332e;background:#171816;color:#e9e4d6;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:4px;font-weight:800;font-size:17px;transition:background .25s,transform .25s}
+.dots button span{display:none;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots button.done{background:#3a2f14;border-color:#6b5524;color:#f1d27e}
+.dots button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#141414;transform:translateY(-1px)}
+@media(min-width:1000px){.dots button span{display:inline}.dots button{justify-content:flex-start;padding:4px 12px}}
+
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-top:18px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:start;padding-top:32px}.stage{position:sticky;top:84px}}
+.stage{position:relative}
+.disc{position:relative;width:min(100%,460px,52vh);margin:0 auto}
+@media(min-width:900px){.disc{width:min(100%,500px)}}
+svg#k{width:100%;height:auto;display:block}
+.pp{position:absolute;right:0;bottom:4px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center}
+.pp svg{width:16px;height:16px;fill:currentColor}
+.now{margin:8px auto 0;max-width:500px;min-height:64px;border-radius:16px;padding:10px 14px;background:var(--card);border:1px solid var(--line);font-size:15px;text-align:center;transition:background .4s,border-color .4s}
 .now.hot{background:light-dark(#fbf1d9,#2c2513);border-color:var(--gold)}
-.now .ar{font-size:22px}
-.ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.btn{min-height:48px;padding:8px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Manrope,sans-serif;cursor:pointer}
-.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cnt{font-weight:800;font-size:44px;line-height:1;color:var(--goldt)}
-h2{font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:4px 0 6px}
-.sub{color:var(--mute);margin:0 0 18px}
-.d{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px clamp(14px,3vw,24px);margin-bottom:14px;font-size:calc(16px*var(--fs))}
-.ar{font-family:Amiri,'Noto Naskh Arabic',serif;direction:rtl;text-align:right;font-size:calc(28px*var(--fs));line-height:1.9;margin:0 0 10px}
+.now .ar{font-size:22px;margin:0;text-align:center;line-height:1.7}
+
+.head{display:flex;align-items:flex-end;gap:14px;margin-bottom:4px}
+.cnt{font-weight:800;font-size:56px;line-height:.9;color:var(--goldt)}
+.of{color:var(--mute);font-weight:600;padding-bottom:4px}
+h2{font-weight:800;font-size:clamp(28px,7vw,42px);line-height:1.06;margin:6px 0 6px}
+.sub{color:var(--mute);margin:0 0 16px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tb{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px}
+.tb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.d{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px clamp(16px,4vw,26px);margin-bottom:12px;font-size:calc(17px*var(--fs));animation:in .45s both}
+.d:nth-child(2){animation-delay:.06s}.d:nth-child(3){animation-delay:.12s}.d:nth-child(4){animation-delay:.18s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.ar{font-family:Amiri,'Noto Naskh Arabic',serif;direction:rtl;text-align:right;font-size:calc(30px*var(--fs));line-height:1.95;margin:0 0 10px}
 .tr{font-weight:600;margin:0 0 8px}
 .kg{margin:0;color:var(--mute)}
-.src{font-size:13px;color:var(--goldt);margin-top:8px}
+.src{display:inline-block;font-size:13px;font-weight:600;color:var(--goldt);margin-top:10px;padding:2px 10px;border-radius:999px;background:var(--soft)}
 .me{border:2px solid var(--gold);background:light-dark(#fffaf0,#1d1a12)}
-.me h3{margin:0 0 6px;font-size:17px}
-.blank{display:inline-block;min-width:5em;border-bottom:2px dashed var(--gold);color:var(--mute)}
+.me h3{margin:0 0 6px;font-size:16px;color:var(--goldt)}
+.me .kg{color:var(--ink)}
+.blank{color:var(--goldt);text-decoration:underline dashed;text-underline-offset:4px}
 .nm{color:var(--goldt);font-weight:800}
-.fixed{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:14px}
-@media(min-width:620px){.fixed{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.fixed .d{margin:0;background:light-dark(#f4f1e8,#161714)}
-.fixed .ar{font-size:calc(23px*var(--fs))}
-.lbl{font-size:13px;font-weight:800;color:var(--goldt);margin:0 0 4px}
-.size{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-bottom:10px;color:var(--mute);font-size:14px}
-.size .btn{min-height:44px;min-width:48px;padding:4px 10px}
-section h2{margin-bottom:14px}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
-label{display:grid;gap:5px;font-weight:600;font-size:15px}
-input,textarea{font:16px Manrope,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
-textarea{min-height:90px;resize:vertical}
+details.fx{background:var(--soft);border:1px solid var(--line);border-radius:18px;margin-bottom:12px}
+details.fx summary{cursor:pointer;min-height:52px;padding:14px 18px;font-weight:800;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.fx summary::after{content:'+';color:var(--goldt);font-size:20px;line-height:1}
+details.fx[open] summary::after{content:'−'}
+details.fx .d{margin:0 10px 10px;animation:none}
+.d .lbl{font-size:13px;font-weight:800;color:var(--goldt);margin:0 0 2px}
+.d.small .ar{font-size:calc(24px*var(--fs))}
+.swipe{font-size:13px;color:var(--mute);text-align:center;margin:6px 0 0}
+@media(min-width:900px){.swipe{display:none}}
+
+section{border-top:1px solid var(--line);padding-top:clamp(28px,5vw,56px);padding-bottom:clamp(28px,5vw,56px)}
+section h2{margin-bottom:8px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea{font:16px Manrope,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:50px;width:100%}
+textarea{min-height:96px;resize:vertical}
 .wide{grid-column:1/-1}
-.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;padding:0;margin:0;list-style:none}
-.tips li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ok{font-size:14px;color:var(--goldt);font-weight:600;min-height:20px;margin-top:10px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;padding:0;margin:16px 0 0;list-style:none}
+.tips li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .tips b{display:block;margin-bottom:4px}
-.foot{background:var(--night);color:#cfc9b8;font-size:14px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+footer{background:var(--night);color:#cfc9b8;font-size:14px;padding-top:28px;padding-bottom:28px}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;gap:10px;padding:10px max(12px,var(--sl)) calc(10px + var(--sb)) max(12px,var(--sr));background:color-mix(in srgb,var(--night) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.dock button{min-height:56px;border-radius:16px;border:0;cursor:pointer;font-weight:800;font-size:17px}
+#prev{flex:0 0 64px;background:#24241f;color:#f3efe4;font-size:24px}
+#prev:disabled{opacity:.35}
+#next{flex:1;max-width:560px;margin-left:auto;margin-right:auto;background:var(--gold);color:#141414;display:flex;align-items:center;justify-content:center;gap:10px}
+#next small{font-weight:600;font-size:14px;opacity:.75}
+@media(min-width:700px){.dock{justify-content:center}#next{margin:0}}
+
+.ov{position:fixed;inset:0;z-index:20;background:#000a;display:none;align-items:flex-end;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.sheet{background:var(--bg);border-radius:24px;max-width:520px;width:100%;padding:26px 22px calc(22px + var(--sb));text-align:center;animation:up .35s both;max-height:90vh;overflow:auto}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h2{margin-top:10px}
+.sheet ol{text-align:left;padding-left:20px;margin:12px 0 18px}
+.sheet li{margin-bottom:6px}
+.sheet .row{display:flex;gap:10px}
+.sheet .row button{flex:1;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:800;cursor:pointer}
+.sheet .row button.p{background:var(--gold);border-color:var(--gold);color:#141414}
+.seal{width:84px;height:84px;margin:0 auto}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="band">
+<header class="pad">
  <div class="wrap">
-  <h1>Тавап дубалары</h1>
-  <p>Ар бир айлампада бир максат: 7 айлампа — 7 дуба. Айлампаны тандаңыз, араб тексти, окулушу жана кыргызча мааниси ошол замат чыгат.</p>
-  <div class="tabs" id="tabs" role="tablist" aria-label="Айлампалар"></div>
+  <div class="brand"><h1>Тавап дубалары</h1><span style="display:flex;gap:8px"><button class="chip inst" id="inst" type="button" hidden>Орнотуу</button><a class="chip" href="#names">Аттар</a></span></div>
+  <p>7 айлампа — 7 максат. Төмөнкү баскыч менен же экранды капталга сүрүп айлампа алмаштырыңыз.</p>
  </div>
 </header>
+<nav class="dots pad" aria-label="Айлампалар"><div id="tabs" role="tablist"></div></nav>
 
-<div class="band"><main class="wrap">
+<main class="wrap pad">
  <div class="stage">
+  <div class="disc">
   <svg id="k" viewBox="0 0 400 400" role="img" aria-label="Каабанын тегерегинде сааттын жебесине каршы тавап кылуу анимациясы">
    <defs>
     <radialGradient id="fl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4f2ec"/><stop offset="1" stop-color="#d9d5ca"/></radialGradient>
@@ -85,68 +138,63 @@ textarea{min-height:90px;resize:vertical}
    </defs>
    <circle cx="200" cy="200" r="198" fill="#0c0d0d"/>
    <circle cx="200" cy="200" r="178" fill="url(#fl)"/>
-   <g fill="none" stroke="#c9c4b6" stroke-width="1">
-    <circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="95"/>
-   </g>
+   <g fill="none" stroke="#c9c4b6" stroke-width="1"><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="95"/></g>
    <g id="ring"></g>
    <line x1="252" y1="252" x2="312" y2="312" stroke="#1f9a55" stroke-width="3" stroke-dasharray="6 5"/>
    <g id="crowd" fill="#ffffff" stroke="#9c978a" stroke-width=".8"></g>
    <path id="trail" fill="none" stroke="#c99a35" stroke-width="5" stroke-linecap="round" opacity=".75"/>
-   <!-- Hijr Ismail -->
    <path d="M156 147 A46 44 0 0 1 244 147" fill="#ece9e1" stroke="#fff" stroke-width="7"/>
    <path d="M156 147 A46 44 0 0 1 244 147" fill="none" stroke="#b9b3a3" stroke-width="1.5"/>
-   <!-- shadow + Kaaba -->
    <rect x="156" y="156" width="100" height="100" fill="#000" opacity=".18"/>
    <rect x="150" y="150" width="100" height="100" fill="url(#kb)"/>
    <rect x="155" y="155" width="90" height="90" fill="none" stroke="#c99a35" stroke-width="5"/>
    <rect x="150" y="150" width="100" height="100" fill="none" stroke="#3a3a3a" stroke-width="1"/>
-   <!-- door -->
    <rect x="246" y="197" width="8" height="26" rx="1" fill="#d8ac4a"/>
-   <!-- Black stone -->
    <circle cx="250" cy="250" r="8" fill="#b9b9b9"/><ellipse cx="250" cy="250" rx="5" ry="4" fill="#1a1110"/>
-   <!-- Maqam Ibrahim -->
-   <g transform="translate(288 186)"><rect x="-7" y="-7" width="14" height="14" rx="7" fill="#d8ac4a" stroke="#8a6414"/></g>
-   <g font-family="Manrope,sans-serif" font-size="13" font-weight="700" fill="#2b2a26" text-anchor="middle">
-    <text x="200" y="196" fill="#e8c46c" font-size="15">Кааба</text>
-    <text x="200" y="214" fill="#bdb6a2" font-size="11" font-weight="600">сол тарапта</text>
-    <text x="200" y="124">Хижр (Хатим)</text>
-    <text x="300" y="214">Макам</text>
-    <text x="300" y="228">Ибрахим</text>
+   <rect x="281" y="179" width="14" height="14" rx="7" fill="#d8ac4a" stroke="#8a6414"/>
+   <g font-family="Manrope,sans-serif" font-size="14" font-weight="700" fill="#2b2a26" text-anchor="middle">
+    <text x="200" y="198" fill="#e8c46c" font-size="17">Кааба</text>
+    <text x="200" y="216" fill="#bdb6a2" font-size="12" font-weight="600">сол тарапта</text>
+    <text x="200" y="124">Хижр</text>
+    <text x="304" y="214">Макам</text>
+    <text x="304" y="229">Ибрахим</text>
     <text x="262" y="282" text-anchor="start">Хажарул-</text>
-    <text x="262" y="296" text-anchor="start">Асвад</text>
+    <text x="262" y="297" text-anchor="start">Асвад</text>
     <text x="138" y="282" text-anchor="end">Рукну</text>
-    <text x="138" y="296" text-anchor="end">Ямани</text>
+    <text x="138" y="297" text-anchor="end">Ямани</text>
     <text x="138" y="140" text-anchor="end">Шами</text>
     <text x="262" y="140" text-anchor="start">Ирак</text>
-    <text x="330" y="300" fill="#1f7a45">старт</text>
    </g>
-   <g id="me"><circle r="10" fill="#c99a35" opacity=".35"/><circle r="6.5" fill="#c99a35" stroke="#fff" stroke-width="2.5"/></g>
-     </svg>
-  <div class="now" id="now" aria-live="polite"></div>
-  <div class="ctl">
-   <button class="btn" id="prev" type="button">← Мурунку</button>
-   <button class="btn p" id="next" type="button">Кийинки айлампа →</button>
-   <button class="btn" id="pause" type="button">Токтотуу</button>
+   <g id="me"><circle r="11" fill="#c99a35" opacity=".35"/><circle r="7" fill="#c99a35" stroke="#fff" stroke-width="2.5"/></g>
+  </svg>
+  <button class="pp" id="pause" type="button" aria-label="Анимацияны токтотуу"><svg viewBox="0 0 16 16" id="ppi"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
   </div>
+  <div class="now" id="now" aria-live="polite"></div>
  </div>
 
  <article id="round">
-  <div class="size"><span>Тамга өлчөмү</span><button class="btn" id="fsm" type="button" aria-label="Кичирейтүү">A−</button><button class="btn" id="fsp" type="button" aria-label="Чоңойтуу">A+</button></div>
-  <div style="display:flex;gap:14px;align-items:baseline"><span class="cnt" id="cnt"></span><span class="sub" style="margin:0">/ 7 айлампа</span></div>
+  <div class="head"><span class="cnt" id="cnt"></span><span class="of">/ 7 айлампа</span></div>
   <h2 id="ttl"></h2>
   <p class="sub" id="sub"></p>
-  <div class="fixed">
-   <div class="d"><p class="lbl">Айлампанын башында — Хажарул-Асвадга ишарат кылып</p><p class="ar">بِسْمِ اللّٰهِ، اللّٰهُ أَكْبَرُ</p><p class="tr">Бисмиллах, Аллаху акбар.</p><p class="kg">Аллахтын аты менен. Аллах эң Улук.</p></div>
-   <div class="d"><p class="lbl">Рукну Ямани менен Хажарул-Асвад ортосунда</p><p class="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p><p class="tr">Раббана атина фид-дунья хасанатан ва фил-ахирати хасанатан ва кына азабан-нар.</p><p class="kg">Раббибиз, бизге дүйнөдө да, акыретте да жакшылык бер жана бизди тозок азабынан сакта. <span class="src">Бакара, 201</span></p></div>
+  <div class="tools">
+   <button class="tb" id="fsm" type="button" aria-label="Тамганы кичирейтүү">A−</button>
+   <button class="tb" id="fsp" type="button" aria-label="Тамганы чоңойтуу">A+</button>
+   <button class="tb" id="wake" type="button" aria-pressed="false">Экран өчпөсүн</button>
   </div>
+  <details class="fx" id="fx">
+   <summary>Ар бир айлампада: башында жана аягында</summary>
+   <div class="d small"><p class="lbl">Башында — Хажарул-Асвадга ишарат кылып</p><p class="ar">بِسْمِ اللّٰهِ، اللّٰهُ أَكْبَرُ</p><p class="tr">Бисмиллах, Аллаху акбар.</p><p class="kg">Аллахтын аты менен. Аллах эң Улук.</p></div>
+   <div class="d small"><p class="lbl">Рукну Ямани менен Хажарул-Асвад ортосунда</p><p class="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p><p class="tr">Раббана атина фид-дунья хасанатан ва фил-ахирати хасанатан ва кына азабан-нар.</p><p class="kg">Раббибиз, бизге дүйнөдө да, акыретте да жакшылык бер жана бизди тозок азабынан сакта.</p><span class="src">Бакара, 201</span></div>
+  </details>
   <div id="duas"></div>
+  <p class="swipe">← солго же оңго сүрүп, башка айлампага өтүңүз →</p>
  </article>
-</main></div>
+</main>
 
-<section class="band" style="border-top:1px solid var(--line)" id="names">
+<section class="pad" id="names">
  <div class="wrap">
   <h2>Аттарды жазыңыз</h2>
-  <p class="sub">Аттар 4- жана 5-айлампадагы жеке дубага өзү кошулат. Бул телефонуңузда гана сакталат.</p>
+  <p class="sub">Аттар 4- жана 5-айлампадагы жеке дубага өзү кошулат. Алар ушул телефондо гана сакталат.</p>
   <form id="f">
    <label>Атамдын аты<input id="father" autocomplete="off" placeholder="мисалы, Асан"></label>
    <label>Энемдин аты<input id="mother" autocomplete="off" placeholder="мисалы, Айгүл"></label>
@@ -156,24 +204,54 @@ textarea{min-height:90px;resize:vertical}
    <label class="wide">Тууган-урук, дос-тааныш, дуба тапшыргандар<textarea id="rel" placeholder="Аттарды үтүр менен жазыңыз"></textarea></label>
    <label class="wide">Каза болгон жакындарым<input id="dead" autocomplete="off" placeholder="Аллах рахматына алсын"></label>
   </form>
+  <div class="ok" id="ok" aria-live="polite"></div>
  </div>
 </section>
 
-<section class="band" style="border-top:1px solid var(--line)">
+<section class="pad">
  <div class="wrap">
   <h2>Тавапта эске алыңыз</h2>
   <ul class="tips">
    <li><b>Тартип — сунуш гана</b>Ар бир айлампа үчүн шарият белгилеген атайын дуба жок. Бул тартип эч нерсени унутпоо үчүн. Каалаган дубаны каалаган айлампада окусаңыз болот.</li>
    <li><b>Өз тилиңизде дуба кылыңыз</b>Араб тилин билбесеңиз, жүрөгүңүздөгүнү кыргызча айтыңыз. Аллах бардык тилди угат.</li>
    <li><b>Кааба дайыма сол тарапта</b>Хажарул-Асвадтан баштап, сааттын жебесине каршы 7 жолу айланасыз. Ар айлампа Хажарул-Асвадда бүтөт.</li>
-   <li><b>Түртпөңүз, үнүңүз акырын</b>Хажарул-Асвадга жете албасаңыз, алыстан оң колуңуз менен ишарат кылып, «Аллаху акбар» деңиз. Аны өбүү үчүн адамдарды кысмакка алууга болбойт.</li>
-   <li><b>Санды унутсаңыз</b>Ишенимдүү азыраак санды алыңыз. Мисалы, 4 же 5 деп шектенсеңиз — 4 деп эсептеп, улантыңыз.</li>
-   <li><b>Тавап бүткөндө</b>Мүмкүн болсо Макам Ибрахимдин артында 2 рекет намаз окуп, Замзам суусун ичип, дуба кылыңыз.</li>
+   <li><b>Түртпөңүз, үнүңүз акырын</b>Хажарул-Асвадга жете албасаңыз, алыстан оң колуңуз менен ишарат кылып, «Аллаху акбар» деңиз.</li>
+   <li><b>Санды унутсаңыз</b>Ишенимдүү азыраак санды алыңыз. 4 же 5 деп шектенсеңиз — 4 деп эсептеп, улантыңыз.</li>
+   <li><b>Интернетсиз да иштейт</b>Бетти бир жолу ачсаңыз, телефонго сакталат. Браузердин менюсунан «Башкы экранга кошуу» дегенди басып, тиркеме сыяктуу колдонуңуз.</li>
   </ul>
  </div>
 </section>
-<footer class="band foot"><div class="wrap">Аяттар менен хадистердин булагы ар бир дубанын астында көрсөтүлгөн. Аллах ибадатыңызды кабыл кылсын.</div></footer>
+<footer class="pad"><div class="wrap">Аяттар менен хадистердин булагы ар бир дубанын астында көрсөтүлгөн. Аллах ибадатыңызды кабыл кылсын.</div></footer>
 
+<nav class="dock" aria-label="Айлампа алмаштыруу">
+ <button id="prev" type="button" aria-label="Мурунку айлампа">‹</button>
+ <button id="next" type="button"><span id="nx">Кийинки айлампа</span><small id="nn"></small></button>
+</nav>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dh">
+ <div class="sheet">
+  <svg class="seal" viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="#c99a35"/><rect x="24" y="24" width="36" height="36" fill="#111"/><rect x="27" y="27" width="30" height="30" fill="none" stroke="#c99a35" stroke-width="2.5"/></svg>
+  <h2 id="dh">Тавап бүттү</h2>
+  <p class="sub" style="margin:0">Аллах кабыл кылсын!</p>
+  <ol>
+   <li>Мүмкүн болсо Макам Ибрахимдин артында 2 рекет намаз окуңуз (орун тар болсо — мечиттин каалаган жеринде).</li>
+   <li>Замзам суусун ичип, дуба кылыңыз.</li>
+   <li>Умра болсо — Сафа менен Марванын ортосундагы сайга өтүңүз.</li>
+  </ol>
+  <div class="row"><button type="button" id="close">Жабуу</button><button type="button" class="p" id="again">Жаңы тавап</button></div>
+ </div>
+</div>
+
+<div class="ov" id="io" role="dialog" aria-modal="true" aria-labelledby="ih">
+ <div class="sheet">
+  <img src="icon-192.png" alt="" width="84" height="84" style="border-radius:20px">
+  <h2 id="ih">Телефонго орнотуу</h2>
+  <p class="sub" style="margin:0">Орнотулгандан кийин башкы экранда иконка пайда болот жана интернетсиз да ачылат.</p>
+  <div id="ios" hidden><ol><li>Төмөнкү <b>Бөлүшүү</b> баскычын басыңыз (жебеси өйдө караган чарчы).</li><li><b>«На экран „Домой“» / «Add to Home Screen»</b> дегенди тандаңыз.</li><li><b>Добавить / Add</b> басыңыз.</li></ol><p class="sub">Safari браузеринде ачыңыз — башка браузерде бул пункт жок болушу мүмкүн.</p></div>
+  <div id="andr" hidden><ol><li>Браузердин менюсун (⋮) ачыңыз.</li><li><b>«Установить приложение»</b> же <b>«Добавить на главный экран»</b> дегенди басыңыз.</li></ol></div>
+  <div class="row"><button type="button" id="iclose">Жабуу</button></div>
+ </div>
+</div>
 <script>
 {
 const R=[
@@ -210,74 +288,121 @@ const R=[
   {a:'رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ',r:'Раббана заламна анфусана ва ил лам тагфир лана ва тархамна ла накунанна минал-хасирин.',k:'Раббибиз! Биз өзүбүзгө зулум кылдык. Эгер бизди кечирбесең жана ырайым кылбасаң, сөзсүз зыян тарткандардан болобуз.',s:'Аъраф, 23'}],
   p:()=>'Оо, Аллах! Билип-билбей кылган бардык күнөөлөрүмдү кечир. Бул тавапты кабыл кылып, аны акыретте мен үчүн күбө кыл.'}
 ];
+
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st=k=>{try{return localStorage.getItem('tawaf-'+k)}catch(e){return null}};
 const sv=(k,v)=>{try{localStorage.setItem('tawaf-'+k,v)}catch(e){}};
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}};
 const F=['father','mother','spouse','kids','sibs','rel','dead'];
 F.forEach(f=>{const v=st(f);if(v)$(f).value=v});
 let cur=Math.min(6,Math.max(0,+(st('round')||0))),fs=+(st('fs')||1);
-document.documentElement.style.setProperty('--fs',fs);
+const setFs=()=>{document.documentElement.style.setProperty('--fs',fs);sv('fs',fs)};setFs();
+if(st('fx')==='1')$('fx').open=true;
+$('fx').addEventListener('toggle',()=>sv('fx',$('fx').open?'1':'0'));
 const nm=f=>{const v=$(f).value.trim();return v?`<span class="nm">${esc(v)}</span>`:'<a href="#names" class="blank">ат жазыңыз</a>'};
 
-$('tabs').innerHTML=R.map((r,i)=>`<button type="button" role="tab" id="t${i}"><b>${i+1}</b>${r.t}</button>`).join('');
-function show(i,move){
- cur=i;sv('round',i);
- R.forEach((r,j)=>{const b=$('t'+j);b.setAttribute('aria-selected',j===i);b.classList.toggle('done',j<i)});
- if(move)$('t'+i).scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
- const r=R[i];
- $('cnt').textContent=i+1;$('ttl').textContent=r.t;$('sub').textContent=r.s;
- $('duas').innerHTML=r.d.map(d=>`<div class="d"><p class="ar">${d.a}</p><p class="tr">${d.r}</p><p class="kg">${d.k}</p>${d.s?`<div class="src">${d.s}</div>`:''}</div>`).join('')+
-  `<div class="d me"><h3>Өз тилибизде дуба</h3><p class="kg" style="color:var(--ink)">${r.p(nm)}</p></div>`;
- $('prev').disabled=i===0;$('next').textContent=i===6?'Тавап бүттү ✓':'Кийинки айлампа →';
- drawRing();t0=performance.now();
-}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.id.slice(1),true)});
-$('prev').onclick=()=>cur>0&&show(cur-1,true);
-$('next').onclick=()=>{if(cur<6){show(cur+1,true);$('round').scrollIntoView({behavior:'smooth'})}else show(0,true)};
-addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'&&cur<6)show(cur+1,true);if(e.key==='ArrowLeft'&&cur>0)show(cur-1,true)});
-$('fsm').onclick=()=>{fs=Math.max(.8,+(fs-.1).toFixed(1));document.documentElement.style.setProperty('--fs',fs);sv('fs',fs)};
-$('fsp').onclick=()=>{fs=Math.min(1.6,+(fs+.1).toFixed(1));document.documentElement.style.setProperty('--fs',fs);sv('fs',fs)};
-$('f').addEventListener('input',e=>{sv(e.target.id,e.target.value);show(cur)});
-$('f').addEventListener('submit',e=>e.preventDefault());
-
-/* animation */
+/* animation setup */
 const C=200,BS=Math.PI/4,TAU=Math.PI*2,P=(r,a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];
 function arc(r,p0,p1){const a0=BS-p0*TAU,a1=BS-p1*TAU,[x0,y0]=P(r,a0),[x1,y1]=P(r,a1);return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${p1-p0>.5?1:0} 0 ${x1.toFixed(1)} ${y1.toFixed(1)}`}
 function drawRing(){
- $('ring').innerHTML=R.map((r,i)=>{const g=.012;const col=i<cur?'#c99a35':i===cur?'#f1d27e':'#3a3a36';
-  const m=BS-(i+.5)/7*TAU,[x,y]=P(188,m);
-  return `<path d="${arc(188,i/7+g,(i+1)/7-g)}" stroke="${col}" stroke-width="14" fill="none"/><text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="${i<=cur?'#141414':'#d8d3c4'}">${i+1}</text>`}).join('');
+ $('ring').innerHTML=R.map((r,i)=>{const g=.012,col=i<cur?'#c99a35':i===cur?'#f1d27e':'#3a3a36',m=BS-(i+.5)/7*TAU,[x,y]=P(188,m);
+  return `<path d="${arc(188,i/7+g,(i+1)/7-g)}" stroke="${col}" stroke-width="16" fill="none"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="${i<=cur?'#141414':'#d8d3c4'}">${i+1}</text>`}).join('');
 }
+const LOOP=30000,me=$('me'),trail=$('trail'),now=$('now');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0=performance.now(),run=!reduce,last=t0,paused=0,phase=-1,raf=0;
+
+$('tabs').innerHTML=R.map((r,i)=>`<button type="button" role="tab" id="t${i}" aria-label="${i+1}-айлампа: ${esc(r.t)}">${i+1}<span>${esc(r.t)}</span></button>`).join('');
+function show(i,jump){
+ const changed=i!==cur;cur=i;sv('round',i);
+ R.forEach((r,j)=>{const b=$('t'+j);b.setAttribute('aria-selected',j===i);b.classList.toggle('done',j<i)});
+ const r=R[i];
+ $('cnt').textContent=i+1;$('ttl').textContent=r.t;$('sub').textContent=r.s;
+ $('duas').innerHTML=r.d.map(d=>`<div class="d"><p class="ar">${d.a}</p><p class="tr">${d.r}</p><p class="kg">${d.k}</p>${d.s?`<span class="src">${d.s}</span>`:''}</div>`).join('')+
+  `<div class="d me"><h3>Өз тилибизде дуба</h3><p class="kg">${r.p(nm)}</p></div>`;
+ $('prev').disabled=i===0;
+ $('nx').textContent=i===6?'Тавапты бүтүрүү':'Кийинки айлампа';
+ $('nn').textContent=i===6?'':`${i+2}/7`;
+ drawRing();t0=performance.now();paused=0;phase=-1;if(!run)tick(performance.now());
+ if(jump&&changed){buzz();const y=$('round').getBoundingClientRect().top;if(y<0||y>innerHeight*.6)$('round').scrollIntoView()}
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.id.slice(1),true)});
+$('prev').onclick=()=>cur>0&&show(cur-1,true);
+const ov=$('ov');
+$('next').onclick=()=>{if(cur<6)show(cur+1,true);else{buzz();ov.classList.add('on');$('close').focus()}};
+$('close').onclick=()=>ov.classList.remove('on');
+ov.onclick=e=>{if(e.target===ov)ov.classList.remove('on')};
+$('again').onclick=()=>{ov.classList.remove('on');show(0,false);scrollTo(0,0)};
+addEventListener('keydown',e=>{if(e.key==='Escape'){ov.classList.remove('on');document.getElementById('io')?.classList.remove('on')}if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'&&cur<6)show(cur+1,true);if(e.key==='ArrowLeft'&&cur>0)show(cur-1,true)});
+$('fsm').onclick=()=>{fs=Math.max(.8,+(fs-.1).toFixed(1));setFs()};
+$('fsp').onclick=()=>{fs=Math.min(1.7,+(fs+.1).toFixed(1));setFs()};
+let okT=0;
+$('f').addEventListener('input',e=>{sv(e.target.id,e.target.value);show(cur);clearTimeout(okT);$('ok').textContent='Сакталды';okT=setTimeout(()=>$('ok').textContent='',1500)});
+$('f').addEventListener('submit',e=>e.preventDefault());
+
+/* swipe between rounds */
+let sx=0,sy=0,stt=0;
+$('round').addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;stt=Date.now()},{passive:true});
+$('round').addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+ if(Date.now()-stt<700&&Math.abs(dx)>70&&Math.abs(dy)<Math.abs(dx)*.5){if(dx<0&&cur<6)show(cur+1,true);if(dx>0&&cur>0)show(cur-1,true)}},{passive:true});
+
+/* keep screen awake */
+let lock=null;
+async function wake(on){
+ try{if(on){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{if(!document.hidden)setW(false)})}else{await lock?.release();lock=null}setW(on)}
+ catch(e){setW(false);$('wake').textContent='Бул браузерде иштебейт'}
+}
+const setW=on=>$('wake').setAttribute('aria-pressed',on);
+if(!('wakeLock' in navigator))$('wake').hidden=true;
+$('wake').onclick=()=>wake($('wake').getAttribute('aria-pressed')!=='true');
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('wake').getAttribute('aria-pressed')==='true'&&(!lock||lock.released))wake(true)});
+
+/* crowd + walker */
 const crowd=[],cg=$('crowd'),NS='http://www.w3.org/2000/svg';
-for(let i=0;i<90;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',(2.4+Math.random()*1.6).toFixed(1));
+for(let i=0;i<80;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',(2.4+Math.random()*1.6).toFixed(1));
  let r;do{r=100+Math.random()*72}while(Math.abs(r-125)<7);
- crowd.push({c,r,a:Math.random()*TAU,s:(.16+Math.random()*.1)*(120/r)});cg.appendChild(c)}
-const LOOP=30000,me=$('me'),tr=$('trail'),now=$('now');
-let t0=performance.now(),run=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=performance.now(),paused=0,phase=-1;
+ const o={c,r,a:Math.random()*TAU,s:(.16+Math.random()*.1)*(120/r)};crowd.push(o);cg.appendChild(c);place(o)}
+function place(o){const [x,y]=P(o.r,o.a);o.c.setAttribute('cx',x.toFixed(1));o.c.setAttribute('cy',y.toFixed(1))}
 const PH=[
- [0,.06,'<div class="ar">بِسْمِ اللّٰهِ، اللّٰهُ أَكْبَرُ</div>Хажарул-Асвадга ишарат кылып: «Бисмиллах, Аллаху акбар»',1],
+ [0,.06,'<p class="ar">بِسْمِ اللّٰهِ، اللّٰهُ أَكْبَرُ</p>Хажарул-Асвадга ишарат кылып: «Бисмиллах, Аллаху акбар»',1],
  [.06,.75,'',0],
- [.75,1,'<div class="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً…</div>Рукну Ямани — Хажарул-Асвад ортосу: «Раббана атина…»',1]];
-function frame(t){
+ [.75,1,'<p class="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً…</p>Рукну Ямани — Хажарул-Асвад ортосу: «Раббана атина…»',1]];
+function tick(t){
+ raf=0;
  const dt=Math.min(50,t-last);last=t;
- if(run){
-  crowd.forEach(o=>{o.a-=o.s*dt/1000;const [x,y]=P(o.r,o.a);o.c.setAttribute('cx',x.toFixed(1));o.c.setAttribute('cy',y.toFixed(1))});
- }
- const p=run?((t-t0)%LOOP)/LOOP:paused;if(run)paused=p;
+ if(run)crowd.forEach(o=>{o.a-=o.s*dt/1000;place(o)});
+ const p=run?((((t-t0)%LOOP)+LOOP)%LOOP)/LOOP:paused;if(run)paused=p;
  const [x,y]=P(125,BS-p*TAU);me.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);
- tr.setAttribute('d',p>.003?arc(125,0,Math.min(p,.999)):'');
+ trail.setAttribute('d',p>.003?arc(125,0,Math.min(p,.999)):'');
  const k=PH.findIndex(h=>p>=h[0]&&p<h[1]);
  if(k!==phase){phase=k;const h=PH[k];now.classList.toggle('hot',!!h[3]);
-  now.innerHTML=h[2]||`<b>${cur+1}-айлампа: ${esc(R[cur].t)}</b><br>Ушул айлампанын дубаларын окуңуз. Кааба сол тарапта.`}
- if(run||phase<0)requestAnimationFrame(frame);
+  now.innerHTML=h[2]||`<b>${cur+1}-айлампа: ${esc(R[cur].t)}</b><br>Ушул айлампанын дубаларын окуңуз.`}
+ if(run&&!document.hidden)raf=requestAnimationFrame(tick);
 }
-$('pause').onclick=()=>{run=!run;$('pause').textContent=run?'Токтотуу':'Улантуу';if(run){t0=performance.now()-paused*LOOP;last=performance.now();requestAnimationFrame(frame)}};
-if(!run)$('pause').textContent='Улантуу';
-crowd.forEach(o=>{const [x,y]=P(o.r,o.a);o.c.setAttribute('cx',x.toFixed(1));o.c.setAttribute('cy',y.toFixed(1))});
-const _show=show;show=function(i,m){_show(i,m);phase=-1;if(!run){paused=0;requestAnimationFrame(frame)}};
-show(cur);
-requestAnimationFrame(frame);
+const ppi=$('ppi'),PAUSE=ppi.innerHTML,PLAY='<path d="M4 2l10 6-10 6z"/>';
+function setRun(v){run=v;ppi.innerHTML=v?PAUSE:PLAY;$('pause').setAttribute('aria-label',v?'Анимацияны токтотуу':'Анимацияны улантуу');
+ if(v){t0=performance.now()-paused*LOOP;last=performance.now();if(!raf)raf=requestAnimationFrame(tick)}}
+$('pause').onclick=()=>setRun(!run);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run){t0=performance.now()-paused*LOOP;last=performance.now();if(!raf)raf=requestAnimationFrame(tick)}});
+setRun(run);
+show(cur,false);
+tick(performance.now());
+
+/* install */
+let dp=null;const io=$('io'),inst=$('inst');
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const canSW='serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$|localhost/.test(location.hostname);
+if(!standalone&&canSW&&(isIOS||/android/i.test(navigator.userAgent)))inst.hidden=false;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!standalone)inst.hidden=false});
+addEventListener('appinstalled',()=>{inst.hidden=true;io.classList.remove('on')});
+inst.onclick=async()=>{if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null;return}
+ $('ios').hidden=!isIOS;$('andr').hidden=isIOS;io.classList.add('on');$('iclose').focus()};
+$('iclose').onclick=()=>io.classList.remove('on');
+io.onclick=e=>{if(e.target===io)io.classList.remove('on')};
+/* offline */
+if(canSW)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
