@@ -1,7 +1,7 @@
 {
-  "name": "Тавап дубалары",
-  "short_name": "Тавап",
-  "description": "Тавап дубалары · Дуа во время тавафа · Tawaf duas",
+  "name": "Умра жана тавап",
+  "short_name": "Умра · Тавап",
+  "description": "Умра жана тавап · Умра и таваф · Umrah and tawaf",
   "lang": "ky",
   "start_url": "./",
   "scope": "./",

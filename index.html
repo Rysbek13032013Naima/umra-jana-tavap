@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Тавап дубалары</title>
-<meta name="claude:search" content="Тавап учурунда телефондон окула турган дубалардын 7 айлампага бөлүнгөн тартиби, кыргыз, орус жана англис тилдеринде: Аллахты улуктоо, салават, өзүбүз, ата-эне, туугандар, үммөт жана истигфар үчүн. Каабанын тегерегинде айланган анимация, араб тексти, окулушу жана мааниси. Tawaf duas in Kyrgyz, Russian and English; дуа во время тавафа.">
+<meta name="claude:search" content="Умра жана тавап боюнча телефондогу колдонмо, кыргыз, орус жана англис тилдеринде. Башында Умра же Тавап тандалат: умранын 8 кадамы (ихрам, ниет жана талбия, ихрамдын тыюулары, мечитке кирүү, тавап, 2 рекет жана Замзам, Сафа-Марва сайы эсептегич менен, чач алдыруу) жана тавапта 7 айлампанын дубалары, Каабанын тегерегинде айланган анимация менен. Umrah guide and tawaf duas; руководство по умре.">
 <meta name="theme-color" content="#0a0c0f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -143,15 +143,73 @@ footer::before{content:'';position:absolute;inset:0;background:var(--star) 0 0/5
 .sheet .row button{flex:1;min-height:54px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-weight:800;cursor:pointer}
 .sheet .row button.p{background:var(--gold);border-color:var(--gold);color:#16120a}
 .seal{width:84px;height:84px;margin:0 auto}
+
+/* views */
+.top{background:var(--night);color:#f4efe2;padding-top:max(10px,env(safe-area-inset-top,0px));padding-bottom:10px}
+.topi{display:flex;align-items:center;gap:10px}
+.bk{flex:none;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;border:1px solid #ffffff26;background:#ffffff0a;color:#f4efe2;font-weight:700;font-size:15px;cursor:pointer}
+.bk svg{width:20px;height:20px}
+.tt{flex:1;font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topi .seg{margin:0 0 0 auto}
+body[data-v=home] .bk,body[data-v=home] .tt{visibility:hidden}
+body[data-v=home]{padding-bottom:0}
+body[data-v=home] #vtawaf,body[data-v=home] #vumra,body[data-v=home] .dock{display:none}
+body[data-v=tawaf] .hero,body[data-v=tawaf] #vumra{display:none}
+body[data-v=umra] .hero,body[data-v=umra] #vtawaf{display:none}
+.hin{padding-top:6px}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:20px;max-width:900px}
+.pick{display:flex;align-items:center;gap:14px;padding:16px;border-radius:24px;background:#ffffff0d;border:1px solid #c99a3566;color:#f4efe2;text-decoration:none;transition:background .2s,transform .2s}
+.pick:hover{background:#ffffff17;transform:translateY(-2px)}
+.pick.u{background:linear-gradient(135deg,#c99a3538,#ffffff08)}
+.pick .ic{flex:none;width:62px;height:62px}
+.pick b{display:block;font-size:23px;font-weight:800;line-height:1.1}
+.pick span{display:block;color:#d1cab7;font-size:14px;margin-top:4px;line-height:1.4}
+.pick i{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#16120a;font-style:normal;font-weight:800;font-size:20px}
+#umain{max-width:820px;margin:0 auto;padding-top:24px}
+.ul{list-style:none;margin:0 0 14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);border-radius:22px;padding:6px 18px}
+.ul li{position:relative;padding:12px 0 12px 28px;border-bottom:1px solid var(--line);font-size:calc(16.5px*var(--fs))}
+.ul li:last-child{border-bottom:0}
+.ul li::before{content:'';position:absolute;left:3px;top:21px;width:9px;height:9px;background:var(--gold);transform:rotate(45deg);border-radius:1px}
+.ul.no li::before{width:14px;height:14px;left:0;top:18px;transform:none;border-radius:0;background:linear-gradient(45deg,#0000 42%,#c62828 42% 58%,#0000 58%),linear-gradient(-45deg,#0000 42%,#c62828 42% 58%,#0000 58%)}
+.ul.ok li::before{width:7px;height:13px;left:4px;top:16px;background:none;border:solid #1f9a55;border-width:0 3px 3px 0;border-radius:0}
+.lh{list-style:none;font-weight:800;font-size:14px;padding:12px 0 8px!important;border-bottom:1px solid var(--line)}
+.lh::before{display:none}
+.no .lh{color:light-dark(#b3261e,#ff8a80)}.ok .lh{color:light-dark(#1f7a45,#7dd9a4)}
+.note{background:light-dark(#fbf0d6,#2a2312);border:1px solid var(--gold);border-radius:18px;padding:14px 16px;margin-bottom:14px;font-size:15px}
+.note b{display:block;color:var(--goldt);margin-bottom:2px}
+.go{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding:14px 18px 14px 20px;border-radius:22px;background:var(--kis);color:#f4efe2;text-decoration:none;font-weight:800;font-size:17px;margin-bottom:14px;position:relative;overflow:hidden}
+.go::before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#a87b22,#e7c574 40%,#b98a2b 70%,#e7c574)}
+.go i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#16120a;display:grid;place-items:center;font-style:normal;font-size:20px}
+.mk{width:100%;min-height:56px;border-radius:18px;font-size:16px;margin-top:4px}
+.mk[aria-pressed=true]{background:#1f7a45;border-color:#1f7a45;color:#fff}
+.sai{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);border-radius:22px;padding:12px;margin-bottom:14px}
+.sai svg{width:100%;height:auto;display:block}
+.sc{display:flex;align-items:center;gap:10px;margin-top:12px}
+.sc .n{flex:1;text-align:center}
+.sc .n b{font-size:42px;font-weight:800;color:var(--goldt);line-height:1}
+.sc .n small{display:block;font-weight:700;color:var(--mute);font-size:14px;margin-top:2px}
+.sc button{min-height:56px;min-width:56px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:16px;cursor:pointer}
+.sc button.p{background:var(--gold);border-color:var(--gold);color:#16120a;padding:0 14px}
+.pips{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.pips i{width:28px;height:8px;border-radius:4px;background:var(--line)}
+.pips i.on{background:var(--gold)}
+.pips i.cur{background:var(--gold2);box-shadow:0 0 0 2px var(--gold)}
+.sdone{margin-top:12px;padding:12px 14px;border-radius:14px;background:#1f7a4522;border:1px solid #1f9a55;color:light-dark(#145c33,#9be3b9);font-weight:700;text-align:center}
+.lnk{display:block;width:100%;margin-top:12px;min-height:48px;border:0;background:none;color:var(--goldt);font-weight:800;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="top pad"><div class="wrap topi"><button class="bk" id="back" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="home">Башкы</span></button><b class="tt" id="tt"></b><div class="seg" id="lang" role="group" aria-label="Тил / Язык / Language"><button type="button" data-l="ky" lang="ky" aria-label="Кыргызча" title="Кыргызча"><svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e8112d"/><circle cx="15" cy="10" r="5.6" fill="none" stroke="#ffef00" stroke-width="2.2" stroke-dasharray="1 .76"/><circle cx="15" cy="10" r="4" fill="#ffef00"/><circle cx="15" cy="10" r="2.5" fill="#e8112d"/><path d="M12.7 9.2q2.3-1.6 4.6 0M12.7 10.8q2.3 1.6 4.6 0M14.2 7.6v4.8M15.8 7.6v4.8" fill="none" stroke="#ffef00" stroke-width=".5"/></svg><span>КЫР</span></button><button type="button" data-l="ru" lang="ru" aria-label="Русский" title="Русский"><svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039a6"/><rect y="13.33" width="30" height="6.67" fill="#d52b1e"/></svg><span>РУС</span></button><button type="button" data-l="en" lang="en" aria-label="English" title="English"><svg class="fl" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg><span>ENG</span></button></div></div></div>
 <header class="hero">
  <div class="hin pad"><div class="wrap">
-  <div class="brand"><div><span class="kick" lang="ar">بِسْمِ اللّٰهِ، اللّٰهُ أَكْبَرُ</span><h1 data-i="h1">Тавап дубалары</h1></div><div class="seg" id="lang" role="group" aria-label="Тил / Язык / Language"><button type="button" data-l="ky" lang="ky" aria-label="Кыргызча" title="Кыргызча"><svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e8112d"/><circle cx="15" cy="10" r="5.6" fill="none" stroke="#ffef00" stroke-width="2.2" stroke-dasharray="1 .76"/><circle cx="15" cy="10" r="4" fill="#ffef00"/><circle cx="15" cy="10" r="2.5" fill="#e8112d"/><path d="M12.7 9.2q2.3-1.6 4.6 0M12.7 10.8q2.3 1.6 4.6 0M14.2 7.6v4.8M15.8 7.6v4.8" fill="none" stroke="#ffef00" stroke-width=".5"/></svg><span>КЫР</span></button><button type="button" data-l="ru" lang="ru" aria-label="Русский" title="Русский"><svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039a6"/><rect y="13.33" width="30" height="6.67" fill="#d52b1e"/></svg><span>РУС</span></button><button type="button" data-l="en" lang="en" aria-label="English" title="English"><svg class="fl" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg><span>ENG</span></button></div></div>
+  <div class="brand"><div><span class="kick" lang="ar">بِسْمِ اللّٰهِ، اللّٰهُ أَكْبَرُ</span><h1 data-i="h1">Умра жана тавап</h1></div></div>
   <p data-i="intro">7 айлампа — 7 максат. Төмөнкү баскыч менен же экранды капталга сүрүп айлампа алмаштырыңыз.</p>
-  <div class="hrow"><button class="chip inst" id="inst" type="button" hidden data-i="inst">Орнотуу</button><a class="chip" href="#names" data-i="names">Аттар</a></div>
+  <div class="picks">
+   <a class="pick u" href="#umra"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#0a0c0f" stroke="#c99a35" stroke-width="2"/><path d="M8 44q6-14 14-10 4-8 10 0v10z" fill="#9a8466"/><path d="M56 44q-6-14-14-10-4-8-10 0v10z" fill="#7d6a52"/><path d="M14 47h36" stroke="#e7c574" stroke-width="2.5" stroke-dasharray="3 3"/><rect x="27" y="40" width="10" height="3" fill="#2fd37a"/><circle cx="22" cy="47" r="4" fill="#e7c574"/><path d="M18 22h28" stroke="#f4efe2" stroke-width="2"/><path d="M22 16h20" stroke="#f4efe2" stroke-width="2" opacity=".5"/></svg><div><b data-i="pu">Умра</b><span data-i="pud"></span></div><i>›</i></a>
+   <a class="pick" href="#tawaf"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#0a0c0f" stroke="#c99a35" stroke-width="2"/><ellipse cx="32" cy="38" rx="22" ry="9" fill="none" stroke="#f4efe2" stroke-width="2" stroke-dasharray="4 4"/><path d="M23 24l9-3 9 3v15l-9 3-9-3z" fill="#151515"/><path d="M23 24l9 3 9-3M32 27v15" stroke="#333" stroke-width="1"/><path d="M23 28l9 3 9-3" stroke="#d6a845" stroke-width="2.5" fill="none"/><circle cx="12" cy="38" r="4" fill="#e7c574"/></svg><div><b data-i="pt">Тавап</b><span data-i="ptd"></span></div><i>›</i></a>
+  </div>
+  <div class="hrow"><button class="chip inst" id="inst" type="button" hidden data-i="inst">Орнотуу</button></div>
  </div></div>
  <svg class="scene" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs>
@@ -203,6 +261,7 @@ footer::before{content:'';position:absolute;inset:0;background:var(--star) 0 0/5
   <g id="hf" fill="#ffffff" stroke="#8f8774" stroke-width=".8"></g>
  </svg>
 </header>
+<div id="vtawaf">
 <nav class="dots pad" aria-label="Айлампалар"><div id="tabs" role="tablist"></div></nav>
 
 <main class="wrap pad">
@@ -256,6 +315,7 @@ footer::before{content:'';position:absolute;inset:0;background:var(--star) 0 0/5
    <button class="tb" id="fsm" type="button" data-al="fsm" aria-label="Тамганы кичирейтүү">A−</button>
    <button class="tb" id="fsp" type="button" data-al="fsp" aria-label="Тамганы чоңойтуу">A+</button>
    <button class="tb" id="wake" type="button" aria-pressed="false" data-i="wake">Экран өчпөсүн</button>
+   <a class="tb" href="#names" data-i="nameT" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Аттар</a>
   </div>
   <details class="fx" id="fx">
    <summary data-i="fx">Ар бир айлампада: башында жана аягында</summary>
@@ -297,6 +357,19 @@ footer::before{content:'';position:absolute;inset:0;background:var(--star) 0 0/5
   </ul>
  </div>
 </section>
+</div>
+<div id="vumra">
+<nav class="dots pad" data-al="umraNav" aria-label="Умра кадамдары"><div id="usteps" role="tablist"></div></nav>
+<main class="pad"><div id="umain">
+ <article id="ustep">
+  <div class="head"><div class="med"><span id="ucnt"></span></div><div><span class="of" data-i="ofs">/ 8 кадам</span><h2 id="uttl"></h2></div></div>
+  <p class="sub" id="usub"></p>
+  <div id="ubody"></div>
+  <button class="tb mk" id="umark" type="button" aria-pressed="false"></button>
+  <p class="swipe" data-i="swipe">←  →</p>
+ </article>
+</div></main>
+</div>
 <footer class="pad"><div class="wrap" data-i="foot">Аяттар менен хадистердин булагы ар бир дубанын астында көрсөтүлгөн. Аллах ибадатыңызды кабыл кылсын.</div></footer>
 
 <nav class="dock" aria-label="Айлампа алмаштыруу">
@@ -315,9 +388,18 @@ footer::before{content:'';position:absolute;inset:0;background:var(--star) 0 0/5
    <li data-i="d3">Умра болсо — Сафа менен Марванын ортосундагы сайга өтүңүз.</li>
   </ol>
   <div class="row"><button type="button" id="close" data-i="close">Жабуу</button><button type="button" class="p" id="again" data-i="again">Жаңы тавап</button></div>
+  <button type="button" class="lnk" id="toU" data-i="toU"></button>
  </div>
 </div>
 
+<div class="ov" id="ov2" role="dialog" aria-modal="true" aria-labelledby="u2h">
+ <div class="sheet">
+  <svg class="seal" viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="#c99a35"/><rect x="24" y="24" width="36" height="36" fill="#111"/><rect x="27" y="27" width="30" height="30" fill="none" stroke="#c99a35" stroke-width="2.5"/></svg>
+  <h2 id="u2h" data-i="u2h"></h2>
+  <p class="sub" data-i="u2s"></p>
+  <div class="row"><button type="button" id="u2c" data-i="close">Жабуу</button><button type="button" class="p" id="u2a" data-i="u2a"></button></div>
+ </div>
+</div>
 <div class="ov" id="io" role="dialog" aria-modal="true" aria-labelledby="ih">
  <div class="sheet">
   <img src="icon-192.png" alt="" width="84" height="84" style="border-radius:20px">
@@ -589,6 +671,106 @@ const T={
   svg:['Kaaba','on your left','Hijr','Maqam','Ibrahim','Black','Stone','Yemeni','Corner','Shami','Iraqi']
  }
 };
+const U=[
+ {t:{ky:'Ихрамга даярдануу',ru:'Подготовка к ихраму',en:'Preparing for ihram'},
+  s:{ky:'Микатка жетерден мурун тазаланып, ихрам кийимин кийебиз.',ru:'До миката очищаемся и надеваем одежду ихрама.',en:'Before the miqat we purify ourselves and put on the ihram clothing.'},
+  b:{ky:['Тырмак алып, керексиз түктөрдү тазалап, <b>гусул</b> алыңыз (болбосо даарат).','<b>Эркектер:</b> эки ак кездеме — <b>изар</b> (белден ылдый) жана <b>рида</b> (ийинге). Тигилген кийим, ич кийим, байпак кийилбейт. Бут кийимдин буттун үстүндөгү чыгыңкы сөөгү ачык болсун.','<b>Аялдар:</b> өз кийими — жабык, жөнөкөй, түсү эркин. Бети жана колдору ачык калат.','Ихрамга кирерден мурун денеге (кийимге эмес) атыр сүртсө болот.','Макрух убакыт болбосо, ихрам үчүн <b>2 рекет</b> намаз окуңуз.'],
+     ru:['Подстригите ногти, удалите лишние волосы и совершите <b>гусль</b> (или хотя бы омовение).','<b>Мужчины:</b> два белых отреза ткани — <b>изар</b> (ниже пояса) и <b>рида</b> (на плечи). Без сшитой одежды, белья и носков. Обувь должна открывать выступающую косточку сверху стопы.','<b>Женщины:</b> своя одежда — закрытая и скромная, любого цвета. Лицо и кисти рук остаются открытыми.','До вступления в ихрам можно нанести благовоние на тело (не на одежду).','Если сейчас не нежелательное время, совершите <b>2 ракаата</b> намаза ихрама.'],
+     en:['Trim your nails, remove unwanted hair and take a <b>ghusl</b> (or at least wudu).','<b>Men:</b> two white sheets — the <b>izar</b> (below the waist) and the <b>rida</b> (over the shoulders). No stitched clothing, underwear or socks. Footwear must leave the raised bone on top of the foot uncovered.','<b>Women:</b> their own clothing — modest and covering, any colour. The face and hands stay uncovered.','Before entering ihram you may put perfume on the body (not on the clothes).','If it is not a disliked time, pray <b>2 rak\'ahs</b> for ihram.']},
+  n:{ky:'Учак менен келсеңиз, ихрамды учакка отурардан мурун кийип алыңыз: микат абада өтөт, аны учкуч жарыялайт.',ru:'Если летите самолётом, наденьте ихрам до посадки: микат проходят в воздухе, пилот объявит о нём.',en:'If you are flying, put on the ihram before boarding: the miqat is crossed in the air and the pilot will announce it.'}},
+
+ {t:{ky:'Микатта ниет жана талбия',ru:'Намерение и тальбия на микате',en:'Intention and talbiyah at the miqat'},
+  s:{ky:'Ниет кылып, талбия айтканда ихрамга кирген болосуз.',ru:'Сделав намерение и произнеся тальбию, вы вступаете в ихрам.',en:'Once you make the intention and say the talbiyah, you are in ihram.'},
+  b:{ky:['Микаттан өтпөй туруп ниет кылыңыз. Кыргызстандан учкандар Карнул-Маназил же Ялямлям микатынан өтөт; Мадинадан келсеңиз — Зул-Хулайфа (Абяр Али).','Ниеттен кийин <b>талбия</b> айтыңыз. Эркектер үн чыгарып, аялдар акырын айтат.','Талбияны Меккеге жеткенче көп кайталаңыз. Тавапты баштаганда токтотосуз.'],
+     ru:['Сделайте намерение, не пересекая микат. Летящие из Кыргызстана пересекают микат Карн аль-Маназиль или Ялямлям; из Медины — Зуль-Хулайфа (Абьяр Али).','После намерения произнесите <b>тальбию</b>. Мужчины — вслух, женщины — тихо.','Повторяйте тальбию почаще до прибытия в Мекку. Её прекращают, начиная таваф.'],
+     en:['Make the intention before crossing the miqat. Those flying from Kyrgyzstan pass Qarn al-Manazil or Yalamlam; from Madinah it is Dhul-Hulayfah (Abyar Ali).','After the intention, say the <b>talbiyah</b>. Men say it aloud, women quietly.','Repeat the talbiyah often until you reach Makkah. Stop when you begin tawaf.']},
+  d:[
+  {a:'اللّٰهُمَّ إِنِّي أُرِيدُ الْعُمْرَةَ فَيَسِّرْهَا لِي وَتَقَبَّلْهَا مِنِّي',
+   r:'Аллахумма инни урийдул-умрата фа йассирха ли ва такаббалха минни.',
+   l:'Allahumma inni uridul-\'umrata fa yassirha li wa taqabbalha minni.',
+   k:{ky:'Оо, Аллах! Мен умра кылууну каалайм. Аны мага жеңил кыл жана менден кабыл ал.',ru:'О Аллах! Я намереваюсь совершить умру. Облегчи её мне и прими её от меня.',en:'O Allah! I intend to perform umrah. Make it easy for me and accept it from me.'}},
+  {a:'لَبَّيْكَ اللّٰهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ',
+   r:'Лаббайкаллахумма лаббайк, лаббайка ла шарика лака лаббайк, иннал-хамда ван-ни\'мата лака вал-мульк, ла шарика лак.',
+   l:'Labbayk Allahumma labbayk, labbayka la sharika laka labbayk, innal-hamda wan-ni\'mata laka wal-mulk, la sharika lak.',
+   k:{ky:'Мына мен, оо Аллах, чакырыгыңа келдим! Сенин шеригиң жок, мына мен келдим! Бардык мактоо, нээмат жана бийлик Сеники. Сенин шеригиң жок.',ru:'Вот я перед Тобой, о Аллах, вот я! Нет у Тебя сотоварища, вот я перед Тобой! Поистине, хвала, милость и власть принадлежат Тебе. Нет у Тебя сотоварища.',en:'Here I am, O Allah, here I am! You have no partner, here I am! All praise, blessing and dominion belong to You. You have no partner.'},
+   s:'bm'}]},
+
+ {t:{ky:'Ихрамда эмне кылбаш керек',ru:'Что запрещено в ихраме',en:'What is forbidden in ihram'},
+  s:{ky:'Ихрамга киргенден тартып чач алдырганга чейин төмөнкүлөр тыюу салынат.',ru:'С момента вступления в ихрам и до стрижки волос запрещено следующее.',en:'From entering ihram until the hair is cut, the following are forbidden.'},
+  no:{ky:['<b>Эркектерге:</b> тигилген же денеге ылайыкталган кийим, баш кийим, бетти жабуу, буттун үстүн жапкан бут кийим.','<b>Аялдарга:</b> бетке тийген жабуу (никаб) жана мээлей.','Атыр, жыпар жыттуу самын, шампунь, крем колдонуу.','Чачты, сакал-мурутту, денедеги түктөрдү кыркуу же жулуу; тырмак алуу.','Эр-аялдык мамиле жана ага алып баруучу нерселер; никах кыйдыруу.','Кургактагы жапайы айбанга аңчылык кылуу; Харамдагы өсүмдүктөрдү жулуу.','Урушуу, талашуу, жаман сөз жана күнөө.'],
+      ru:['<b>Мужчинам:</b> сшитая или облегающая одежда, головной убор, покрывать лицо, обувь, закрывающая верх стопы.','<b>Женщинам:</b> покрывало, касающееся лица (никаб), и перчатки.','Духи, ароматное мыло, шампунь, крем.','Стричь или выщипывать волосы на голове, бороду, усы и волосы на теле; стричь ногти.','Супружеская близость и всё, что к ней ведёт; заключение брака.','Охота на сухопутных диких животных; срывание растений на территории Харама.','Ссоры, споры, сквернословие и грехи.'],
+      en:['<b>For men:</b> stitched or fitted clothing, head coverings, covering the face, footwear covering the top of the foot.','<b>For women:</b> a face covering touching the face (niqab) and gloves.','Perfume, scented soap, shampoo or cream.','Cutting or plucking hair, beard, moustache or body hair; cutting nails.','Marital relations and anything leading to them; contracting a marriage.','Hunting wild land animals; uprooting plants of the Haram.','Quarrelling, arguing, foul speech and sin.']},
+  ok:{ky:['Жытсыз самын менен жуунуу, ихрам кездемесин алмаштыруу.','Кол саат, көз айнек, шакек, белбоо, сумка.','Кол чатыр колдонуу, көлөкөдө туруу.','Дары ичүү, тиш жуу.'],
+      ru:['Мыться мылом без запаха, менять ткань ихрама.','Часы, очки, кольцо, пояс, сумка.','Зонт, нахождение в тени.','Принимать лекарства, чистить зубы.'],
+      en:['Washing with unscented soap, changing the ihram sheets.','A watch, glasses, a ring, a belt, a bag.','Using an umbrella, staying in the shade.','Taking medicine, brushing your teeth.']},
+  d:[{a:'فَلَا رَفَثَ وَلَا فُسُوقَ وَلَا جِدَالَ فِي الْحَجِّ',r:'Фала рафаса ва ла фусука ва ла жидала фил-хажж.',l:'Fala rafatha wa la fusuqa wa la jidala fil-hajj.',
+   k:{ky:'Ажылыкта эр-аялдык мамиле да, күнөө да, талаш-тартыш да жок.',ru:'Во время хаджа нет места ни близости, ни нечестию, ни спорам.',en:'There is to be no intimacy, no wrongdoing and no quarrelling during the pilgrimage.'},s:'baqara197'}],
+  n:{ky:'Билбей же унутуп тыюуну бузсаңыз, ошол замат токтотуңуз жана кандай кун (садака же курмандык) керек экенин имамдан сураңыз. Мазхабга жараша айырмачылыктар бар.',ru:'Если нарушили запрет по незнанию или забывчивости, сразу прекратите и спросите имама, какое искупление (садака или жертва) нужно. Между мазхабами есть различия.',en:'If you break a prohibition by mistake or forgetfulness, stop at once and ask an imam what expiation (charity or a sacrifice) is due. Schools of law differ on details.'}},
+
+ {t:{ky:'Масжидул-Харамга кирүү',ru:'Вход в Запретную мечеть',en:'Entering Masjid al-Haram'},
+  s:{ky:'Оң бут менен кирип, Каабаны көргөндө дуба кылабыз.',ru:'Входим с правой ноги и делаем дуа, увидев Каабу.',en:'Enter with the right foot and make dua when you see the Kaaba.'},
+  b:{ky:['Оң бутуңуз менен кирип, мечитке кирүү дубасын окуңуз.','Каабаны биринчи көргөндө токтоп, дуба кылыңыз — дуба кабыл болчу учур.','Дааратыңыз бар экенин текшериңиз: тавапка даарат шарт.','Аялдар этек кир учурунда тавап кылбайт — тазаланганча күтөт.'],
+     ru:['Войдите с правой ноги и прочитайте дуа входа в мечеть.','Впервые увидев Каабу, остановитесь и сделайте дуа — это время, когда мольбы принимаются.','Проверьте, что у вас есть омовение: оно обязательно для тавафа.','Женщины во время менструации не совершают таваф — ждут очищения.'],
+     en:['Enter with your right foot and recite the dua for entering the mosque.','When you first see the Kaaba, stop and make dua — it is a time when prayers are answered.','Make sure you have wudu: it is required for tawaf.','Women during menstruation do not perform tawaf — they wait until they are pure.']},
+  d:[{a:'بِسْمِ اللّٰهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَىٰ رَسُولِ اللّٰهِ، اللّٰهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ',
+   r:'Бисмиллах, вас-солату вас-саламу ала Расулиллах. Аллахуммафтах ли абваба рахматик.',
+   l:'Bismillah, was-salatu was-salamu \'ala Rasulillah. Allahummaftah li abwaba rahmatik.',
+   k:{ky:'Аллахтын аты менен. Аллахтын Элчисине салават жана салам болсун. Оо, Аллах, мага ырайымыңдын эшиктерин ач.',ru:'С именем Аллаха. Благословение и мир посланнику Аллаха. О Аллах, открой мне врата Твоей милости.',en:'In the name of Allah. Prayers and peace be upon the Messenger of Allah. O Allah, open for me the doors of Your mercy.'},
+   s:'md'}]},
+
+ {t:{ky:'Тавап — 7 айлампа',ru:'Таваф — 7 кругов',en:'Tawaf — 7 circuits'},kind:'tawaf',
+  s:{ky:'Хажарул-Асваддан баштап, Каабаны сол тарапка алып 7 жолу айланабыз.',ru:'Начиная от Чёрного камня, обходим Каабу 7 раз, держа её слева.',en:'Starting at the Black Stone, we circle the Kaaba 7 times with it on our left.'},
+  b:{ky:['Талбияны токтотуңуз.','<b>Эркектер — изтиба:</b> ридаңы оң колтуктун астынан өткөрүп, оң ийинди ачыңыз (тавап бою).','<b>Эркектер — рамл:</b> алгачкы 3 айлампада кадамды кыскартып, ийинди кыймылдатып тез басыңыз.','Хажарул-Асвадга ишарат кылып «Бисмиллах, Аллаху акбар» деп баштаңыз. Ар айлампа ошол жерде бүтөт.'],
+     ru:['Прекратите тальбию.','<b>Мужчины — изтиба:</b> пропустите риду под правой подмышкой, открыв правое плечо (на весь таваф).','<b>Мужчины — рамль:</b> в первых 3 кругах идите быстрым коротким шагом.','Начните, указав на Чёрный камень со словами «Бисмиллах, Аллаху акбар». Каждый круг заканчивается там же.'],
+     en:['Stop the talbiyah.','<b>Men — idtiba\':</b> pass the rida under the right armpit, leaving the right shoulder bare (for the whole tawaf).','<b>Men — raml:</b> in the first 3 circuits walk briskly with short steps.','Begin by pointing to the Black Stone and saying «Bismillah, Allahu akbar». Each circuit ends there.']}},
+
+ {t:{ky:'2 рекет намаз жана Замзам',ru:'2 ракаата и Замзам',en:'2 rak\'ahs and Zamzam'},
+  s:{ky:'Тавап бүткөндөн кийин Макам Ибрахимдин артында намаз окуйбуз.',ru:'После тавафа молимся за Макамом Ибрахима.',en:'After tawaf we pray behind Maqam Ibrahim.'},
+  b:{ky:['Оң ийиниңизди кайра жабыңыз.','Макам Ибрахимдин артында (орун тар болсо — мечиттин каалаган жеринде) <b>2 рекет</b> окуңуз: 1-рекетте «Кафирун», 2-рекетте «Ыхлас» сүрөсү.','<b>Замзам</b> суусун Каабага карап, «Бисмиллах» деп ичип, дуба кылыңыз.','Мүмкүн болсо кайра Хажарул-Асвадга ишарат кылып, сайга барыңыз.'],
+     ru:['Снова покройте правое плечо.','За Макамом Ибрахима (если тесно — в любом месте мечети) совершите <b>2 ракаата</b>: в 1-м суру «аль-Кафирун», во 2-м — «аль-Ихлас».','Пейте воду <b>Замзам</b> лицом к Каабе, со словами «Бисмиллах», и делайте дуа.','По возможности снова укажите на Чёрный камень и идите к саю.'],
+     en:['Cover your right shoulder again.','Behind Maqam Ibrahim (or anywhere in the mosque if crowded) pray <b>2 rak\'ahs</b>: Surah al-Kafirun in the first, al-Ikhlas in the second.','Drink <b>Zamzam</b> facing the Kaaba, saying «Bismillah», and make dua.','If you can, point to the Black Stone again, then go to the sa\'i.']},
+  d:[{a:'وَاتَّخِذُوا مِن مَّقَامِ إِبْرَاهِيمَ مُصَلًّى',r:'Ваттахизу мим-макоми Ибрахима мусолла.',l:'Wattakhidhu mim-maqami Ibrahima musalla.',
+   k:{ky:'Ибрахимдин турган жерин намаз окуучу жай кылгыла.',ru:'Сделайте место Ибрахима местом молитвы.',en:'Take the station of Ibrahim as a place of prayer.'},s:'baqara125'},
+  {a:'اللّٰهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا وَاسِعًا، وَشِفَاءً مِنْ كُلِّ دَاءٍ',r:'Аллахумма инни ас\'алука ильман нафиъа, ва ризкан васиъа, ва шифаъам мин кулли даъ.',l:'Allahumma inni as\'aluka \'ilman nafi\'a, wa rizqan wasi\'a, wa shifa\'an min kulli da\'.',
+   k:{ky:'Оо, Аллах! Сенден пайдалуу илим, кенен ырыскы жана бардык ооруга шыпаа сурайм.',ru:'О Аллах! Прошу у Тебя полезного знания, обильного удела и исцеления от всякой болезни.',en:'O Allah! I ask You for beneficial knowledge, abundant provision and healing from every illness.'},s:'abbas'}]},
+
+ {t:{ky:'Сай — Сафа менен Марва',ru:'Сай между Сафой и Марвой',en:'Sa\'i between Safa and Marwah'},kind:'sai',
+  s:{ky:'Сафадан баштап Марвада бүтүрүп, 7 жолу басабыз.',ru:'Проходим 7 раз, начиная с Сафы и заканчивая Марвой.',en:'We walk 7 times, starting at Safa and ending at Marwah.'},
+  b:{ky:['Сафа дөбөсүнө чыгып, аятты окуңуз (биринчи жолу гана).','Каабага карап, колуңузду дубадагыдай көтөрүп, зикирди 3 жолу айтып, ортосунда дуба кылыңыз.','Эки <b>жашыл жарыктын</b> ортосунда эркектер жеңил чуркайт, аялдар кадимкидей басат.','Сафадан Марвага — 1, Марвадан Сафага — 2. <b>7-айлам Марвада бүтөт.</b>','Сайга даарат шарт эмес, бирок даарат менен жүрүү жакшы.'],
+     ru:['Поднимитесь на холм Сафа и прочитайте аят (только в первый раз).','Повернитесь к Каабе, поднимите руки как в дуа, трижды произнесите зикр, делая дуа между ними.','Между двумя <b>зелёными огнями</b> мужчины идут лёгкой трусцой, женщины — обычным шагом.','От Сафы до Марвы — 1, от Марвы до Сафы — 2. <b>7-й заход заканчивается на Марве.</b>','Омовение для сая не обязательно, но желательно.'],
+     en:['Climb Safa and recite the verse (the first time only).','Face the Kaaba, raise your hands as in dua, say the dhikr three times with dua in between.','Between the two <b>green lights</b> men jog lightly; women walk normally.','Safa to Marwah is 1, Marwah to Safa is 2. <b>The 7th lap ends at Marwah.</b>','Wudu is not required for sa\'i, but it is better to have it.']},
+  d:[{a:'إِنَّ الصَّفَا وَالْمَرْوَةَ مِن شَعَائِرِ اللّٰهِ، أَبْدَأُ بِمَا بَدَأَ اللّٰهُ بِهِ',r:'Иннас-Сафа вал-Марвата мин ша\'аириллах. Абдау бима бада\'аллаху бих.',l:'Innas-Safa wal-Marwata min sha\'a\'irillah. Abda\'u bima bada\'allahu bih.',
+   k:{ky:'Чындыгында Сафа менен Марва — Аллахтын белгилеринен. Аллах баштаган нерседен баштайм.',ru:'Поистине, Сафа и Марва — из обрядовых знаков Аллаха. Начинаю с того, с чего начал Аллах.',en:'Indeed, Safa and Marwah are among the symbols of Allah. I begin with what Allah began with.'},s:'baqara158'},
+  {a:'اللّٰهُ أَكْبَرُ، اللّٰهُ أَكْبَرُ، اللّٰهُ أَكْبَرُ، لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ',
+   r:'Аллаху акбар, Аллаху акбар, Аллаху акбар. Ла илаха иллаллаху вахдаху ла шарика лах, лахул-мулку ва лахул-хамду ва хува ала кулли шай\'ин кадир. Ла илаха иллаллаху вахдах, анжаза ва\'дах, ва насара абдах, ва хазамал-ахзаба вахдах.',
+   l:'Allahu akbar, Allahu akbar, Allahu akbar. La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa \'ala kulli shay\'in qadir. La ilaha illallahu wahdah, anjaza wa\'dah, wa nasara \'abdah, wa hazamal-ahzaba wahdah.',
+   k:{ky:'Аллах эң Улук (3 жолу). Жалгыз Аллахтан башка кудай жок, Анын шериги жок; бийлик да, мактоо да Ага таандык, Ал бардык нерсеге кудуреттүү. Жалгыз Аллахтан башка кудай жок: Ал убадасын аткарды, кулуна жардам берди жана душман топторду Өзү жалгыз жеңди.',
+      ru:'Аллах Велик (3 раза). Нет божества, кроме одного Аллаха, у Которого нет сотоварища; Ему власть и хвала, и Он над всем мощен. Нет божества, кроме одного Аллаха: Он исполнил Своё обещание, помог Своему рабу и один разбил союзные войска.',
+      en:'Allah is the Greatest (3 times). There is no god but Allah alone, with no partner; His is the dominion and the praise, and He has power over all things. There is no god but Allah alone: He fulfilled His promise, helped His servant and alone defeated the confederates.'},s:'muslim'},
+  {a:'رَبِّ اغْفِرْ وَارْحَمْ، إِنَّكَ أَنْتَ الْأَعَزُّ الْأَكْرَمُ',r:'Раббигфир вархам, иннака антал-А\'аззул-Акрам.',l:'Rabbighfir warham, innaka antal-A\'azzul-Akram.',
+   k:{ky:'Раббим, кечир жана ырайым кыл. Чындыгында Сен эң Кудуреттүү, эң Берешенсиң.',ru:'Господь мой, прости и помилуй. Поистине, Ты — Самый Могущественный, Самый Щедрый.',en:'My Lord, forgive and have mercy. Truly, You are the Most Mighty, the Most Generous.'},s:'athar'}]},
+
+ {t:{ky:'Чач алдыруу же кыскартуу',ru:'Бритьё или укорачивание волос',en:'Shaving or shortening the hair'},
+  s:{ky:'Ушуну менен умра бүтөт жана ихрамдан чыгасыз.',ru:'Этим умра завершается, и вы выходите из ихрама.',en:'With this the umrah is complete and you leave ihram.'},
+  b:{ky:['<b>Эркектер:</b> чачты толук алдыруу (халк) жакшыраак, же бүт башты бирдей кыскартуу (таксир).','<b>Аялдар:</b> чачынын учунан бир манжа учундай (2–3 см) кесишет.','Ушундан кийин ихрамдын бардык тыюулары алынат.'],
+     ru:['<b>Мужчины:</b> лучше полностью побрить голову (хальк), либо равномерно укоротить волосы по всей голове (таксир).','<b>Женщины:</b> отрезают с кончиков волос длину фаланги пальца (2–3 см).','После этого все запреты ихрама снимаются.'],
+     en:['<b>Men:</b> shaving the whole head (halq) is better, or shorten the hair evenly over the whole head (taqsir).','<b>Women:</b> cut a fingertip\'s length (2–3 cm) from the ends of the hair.','After this, all the prohibitions of ihram are lifted.']},
+  n:{ky:'Умранын парздары — ихрам жана тавап; важиптери — сай жана чач алдыруу же кыскартуу.',ru:'Фарды умры — ихрам и таваф; ваджибы — сай и бритьё или укорачивание волос.',en:'The obligatory pillars of umrah are ihram and tawaf; its required acts are sa\'i and shaving or shortening the hair.'}}
+];
+Object.assign(SRC,{
+ md:{ky:'Муслим, Абу Дауд',ru:'Муслим, Абу Дауд',en:'Muslim, Abu Dawud'},
+ baqara197:{ky:'Бакара, 197',ru:'Сура «аль-Бакара», 197',en:'Qur\'an, al-Baqarah 2:197'},
+ baqara125:{ky:'Бакара, 125',ru:'Сура «аль-Бакара», 125',en:'Qur\'an, al-Baqarah 2:125'},
+ baqara158:{ky:'Бакара, 158; Муслим',ru:'Сура «аль-Бакара», 158; Муслим',en:'Qur\'an, al-Baqarah 2:158; Muslim'},
+ abbas:{ky:'Ибн Аббастан риваят',ru:'Передано от Ибн Аббаса',en:'Reported from Ibn Abbas'},
+ athar:{ky:'Ибн Масуд жана Ибн Умардан риваят',ru:'Передано от Ибн Масуда и Ибн Умара',en:'Reported from Ibn Mas\'ud and Ibn Umar'}
+});
+const UT={
+ ky:{h1:'Умра жана тавап',title:'Умра жана тавап',intro:'Эмне кылып жатасыз? Тандаңыз — ар бир кадам, дубалары менен.',pu:'Умра',pud:'Ихрамдан чач алдырганга чейин — 8 кадам, тыюулар жана сай эсептегичи',pt:'Тавап',ptd:'7 айлампанын дубалары, жакындарыңыздын аттары менен',home:'Башкы',vt:'Тавап дубалары',vu:'Умра',step:'кадам',ofs:'/ 8 кадам',nextS:'Кийинки кадам',finU:'Умраны бүтүрүү',mark:'Аткардым',marked:'Аткарылды',toT:'Тавап дубаларын ачуу',forb:'Тыюу салынат',allow:'Уруксат',note:'Эскертүү',safa:'Сафа',marwa:'Марва',green:'жашыл жарык',lap:'айлам',lapNext:'Кийинки айлам',saiDone:'Сай бүттү! Эми чач алдырыңыз же кыскартыңыз.',reset:'Башынан',u2h:'Умраңыз кабыл болсун!',u2s:'Аллах ибадатыңызды кабыл кылсын. Эми ихрамдан чыктыңыз.',u2a:'Жаңы умра',toU:'Умра кылып жатсаңыз: кийинки кадамга өтүү →',umraNav:'Умра кадамдары',nameT:'Аттар'},
+ ru:{h1:'Умра и таваф',title:'Умра и таваф',intro:'Что вы совершаете? Выберите — каждый шаг с дуа.',pu:'Умра',pud:'От ихрама до стрижки волос — 8 шагов, запреты и счётчик сая',pt:'Таваф',ptd:'Дуа на 7 кругов, с именами ваших близких',home:'Главная',vt:'Дуа тавафа',vu:'Умра',step:'шаг',ofs:'/ 8 шагов',nextS:'Следующий шаг',finU:'Завершить умру',mark:'Отметить как выполнено',marked:'Выполнено',toT:'Открыть дуа тавафа',forb:'Запрещено',allow:'Разрешено',note:'Важно',safa:'Сафа',marwa:'Марва',green:'зелёные огни',lap:'заход',lapNext:'Следующий заход',saiDone:'Сай завершён! Теперь побрейте или укоротите волосы.',reset:'Сначала',u2h:'Да примет Аллах вашу умру!',u2s:'Да примет Аллах ваше поклонение. Вы вышли из ихрама.',u2a:'Новая умра',toU:'Если вы совершаете умру: к следующему шагу →',umraNav:'Шаги умры',nameT:'Имена'},
+ en:{h1:'Umrah and tawaf',title:'Umrah and tawaf',intro:'What are you performing? Choose — every step with its duas.',pu:'Umrah',pud:'From ihram to cutting the hair — 8 steps, prohibitions and a sa\'i counter',pt:'Tawaf',ptd:'Duas for the 7 circuits, with your loved ones\' names',home:'Home',vt:'Tawaf duas',vu:'Umrah',step:'step',ofs:'/ 8 steps',nextS:'Next step',finU:'Finish umrah',mark:'Mark as done',marked:'Done',toT:'Open the tawaf duas',forb:'Forbidden',allow:'Allowed',note:'Note',safa:'Safa',marwa:'Marwah',green:'green lights',lap:'lap',lapNext:'Next lap',saiDone:'Sa\'i complete! Now shave or shorten your hair.',reset:'Start over',u2h:'May Allah accept your umrah!',u2s:'May Allah accept your worship. You are now out of ihram.',u2a:'New umrah',toU:'Performing umrah? Go to the next step →',umraNav:'Umrah steps',nameT:'Names'}
+};
+
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st=k=>{try{return localStorage.getItem('tawaf-'+k)}catch(e){return null}};
@@ -606,7 +788,7 @@ let lang=st('lang')||(nl==='ru'||nl==='en'?nl:'ky');if(!T[lang])lang='ky';
 const X={ky:{h1:'Тавап дубалары',tr1:'Бисмиллах, Аллаху акбар.',tr2:'Раббана атина фид-дунья хасанатан ва фил-ахирати хасанатан ва кына азабан-нар.',title:'Тавап дубалары'},
  ru:{h1:'Дуа во время тавафа',tr1:'Бисмиллах, Аллаху акбар.',tr2:'Раббана атина фид-дунья хасанатан ва фил-ахирати хасанатан ва кына азабан-нар.',title:'Дуа во время тавафа'},
  en:{h1:'Tawaf duas',tr1:'Bismillah, Allahu akbar.',tr2:'Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina \'adhaban-nar.',title:'Tawaf duas'}};
-for(const l in X)Object.assign(T[l],X[l],{src2:SRC.baqara[l]});
+for(const l in X)Object.assign(T[l],X[l],{src2:SRC.baqara[l]},UT[l]);
 
 /* animation setup */
 const C=200,BS=Math.PI/4,TAU=Math.PI*2,P=(r,a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];
@@ -615,6 +797,7 @@ function drawRing(){
  $('ring').innerHTML=R.map((r,i)=>{const g=.012,col=i<cur?'#c99a35':i===cur?'#f1d27e':'#3a3a36',m=BS-(i+.5)/7*TAU,[x,y]=P(188,m);
   return `<path d="${arc(188,i/7+g,(i+1)/7-g)}" stroke="${col}" stroke-width="16" fill="none"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="${i<=cur?'#141414':'#d8d3c4'}">${i+1}</text>`}).join('');
 }
+let view='home';
 const LOOP=30000,me=$('me'),trail=$('trail'),now=$('now');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let t0=performance.now(),run=!reduce,last=t0,paused=0,phase=-1,raf=0;
@@ -626,9 +809,11 @@ function applyLang(){
  document.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-label',L[e.dataset.al]));
  document.querySelectorAll('.sv').forEach((e,i)=>e.textContent=L.svg[i]);
  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ $('usteps').innerHTML=U.map((u,i)=>`<button type="button" role="tab" id="u${i}" aria-label="${i+1} ${L.step}: ${esc(u.t[lang])}">${i+1}<span>${esc(u.t[lang])}</span></button>`).join('');
+ document.querySelectorAll('.ss').forEach((e,i)=>e.textContent=[L.safa,L.marwa,L.green][i]);
  $('tabs').innerHTML=R.map((r,i)=>`<button type="button" role="tab" id="t${i}" aria-label="${i+1} ${L.round}: ${esc(r.t[lang])}">${i+1}<span>${esc(r.t[lang])}</span></button>`).join('');
 }
-$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.l===lang)return;lang=b.dataset.l;applyLang();setRun(run);show(cur,false)});
+$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.l===lang)return;lang=b.dataset.l;applyLang();setRun(run);show(cur,false);ushow(ucur,false);route(true)});
 function show(i,jump){
  const changed=i!==cur;cur=i;sv('round',i);
  R.forEach((r,j)=>{const b=$('t'+j);b.setAttribute('aria-selected',j===i);b.classList.toggle('done',j<i)});
@@ -636,20 +821,18 @@ function show(i,jump){
  $('cnt').textContent=i+1;$('ttl').textContent=r.t[lang];$('sub').textContent=r.s[lang];
  $('duas').innerHTML=r.d.map(d=>`<div class="d"><p class="ar">${d.a}</p><p class="tr">${lang==='en'?d.l:d.r}</p><p class="kg">${d.k[lang]}</p>${d.s?`<span class="src">${SRC[d.s][lang]}</span>`:''}</div>`).join('')+
   `<div class="d me"><h3>${L.own}</h3><p class="kg">${r.p[lang](nm)}</p></div>`;
- $('prev').disabled=i===0;
- $('nx').textContent=i===6?L.finish:L.next;
- $('nn').textContent=i===6?'':`${i+2}/7`;
+ if(view==='tawaf'){$('prev').disabled=i===0;$('nx').textContent=i===6?L.finish:L.next;$('nn').textContent=i===6?'':`${i+2}/7`}
  drawRing();t0=performance.now();paused=0;phase=-1;if(!run)tick(performance.now());
  if(jump&&changed){buzz();const y=$('round').getBoundingClientRect().top;if(y<0||y>innerHeight*.6)$('round').scrollIntoView()}
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.id.slice(1),true)});
-$('prev').onclick=()=>cur>0&&show(cur-1,true);
+$('prev').onclick=()=>{if(view==='umra'){if(ucur>0)ushow(ucur-1,true)}else if(cur>0)show(cur-1,true)};
 const ov=$('ov');
-$('next').onclick=()=>{if(cur<6)show(cur+1,true);else{buzz();ov.classList.add('on');$('close').focus()}};
+$('next').onclick=()=>{if(view==='umra'){if(ucur<U.length-1)ushow(ucur+1,true);else{buzz();setDone(ucur,true);$('ov2').classList.add('on');$('u2c').focus()}return}if(cur<6)show(cur+1,true);else{buzz();ov.classList.add('on');$('close').focus()}};
 $('close').onclick=()=>ov.classList.remove('on');
 ov.onclick=e=>{if(e.target===ov)ov.classList.remove('on')};
 $('again').onclick=()=>{ov.classList.remove('on');show(0,false);scrollTo(0,0)};
-addEventListener('keydown',e=>{if(e.key==='Escape'){ov.classList.remove('on');document.getElementById('io')?.classList.remove('on')}if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'&&cur<6)show(cur+1,true);if(e.key==='ArrowLeft'&&cur>0)show(cur-1,true)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){ov.classList.remove('on');$('ov2').classList.remove('on');document.getElementById('io')?.classList.remove('on')}if(e.target.closest('input,textarea'))return;if(view==='home')return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft'&&!$('prev').disabled)$('prev').click()});
 $('fsm').onclick=()=>{fs=Math.max(.8,+(fs-.1).toFixed(1));setFs()};
 $('fsp').onclick=()=>{fs=Math.min(1.7,+(fs+.1).toFixed(1));setFs()};
 let okT=0;
@@ -690,7 +873,7 @@ function tick(t){
  const k=PH.findIndex(h=>p>=h[0]&&p<h[1]);
  if(k!==phase){phase=k;const h=PH[k];now.classList.toggle('hot',!!h[3]);const L=T[lang];
   now.innerHTML=h[3]?h[2]+L[h[3]]:`<b>${cur+1} ${L.round}: ${esc(R[cur].t[lang])}</b><br>${L.read}`}
- if(run&&!document.hidden)raf=requestAnimationFrame(tick);
+ if(run&&!document.hidden&&view==='tawaf')raf=requestAnimationFrame(tick);
 }
 const ppi=$('ppi'),PAUSE=ppi.innerHTML,PLAY='<path d="M4 2l10 6-10 6z"/>';
 function setRun(v){run=v;ppi.innerHTML=v?PAUSE:PLAY;$('pause').setAttribute('aria-label',v?T[lang].pause:T[lang].play);
@@ -709,10 +892,89 @@ const hloop=t=>{hraf=0;if(!hon||reduce||document.hidden)return;hdraw(hl?Math.min
 const heroObs=new IntersectionObserver(e=>{hon=e[0].isIntersecting;hl=0;if(hon&&!hraf)hraf=requestAnimationFrame(hloop)});
 heroObs.observe(document.querySelector('.scene'));
 document.addEventListener('visibilitychange',()=>{hl=0;if(!document.hidden&&hon&&!hraf)hraf=requestAnimationFrame(hloop)});}
+
+/* umra */
+let ucur=Math.min(U.length-1,Math.max(0,+(st('ustep')||0))),udone=(st('udone')||'').split('').map(Number),sai=Math.min(7,Math.max(1,+(st('sai')||1))),saiDone=st('saidone')==='1';
+const setDone=(i,v)=>{udone[i]=v?1:0;sv('udone',U.map((u,j)=>udone[j]?1:0).join(''));U.forEach((u,j)=>$('u'+j)?.classList.toggle('done',!!udone[j]))};
+const dcard=d=>`<div class="d"><p class="ar">${d.a}</p><p class="tr">${lang==='en'?d.l:d.r}</p><p class="kg">${d.k[lang]}</p>${d.s?`<span class="src">${SRC[d.s][lang]}</span>`:''}</div>`;
+const SAI=`<div class="sai"><svg viewBox="0 0 400 140" role="img" aria-label="Safa – Marwah">
+ <rect width="400" height="140" rx="16" fill="#0a0c0f"/>
+ <rect x="12" y="42" width="376" height="66" rx="10" fill="#ece6d8"/>
+ <rect x="165" y="42" width="70" height="66" fill="#1fae5b" opacity=".16"/>
+ <rect x="165" y="36" width="70" height="5" rx="2.5" fill="#34d27c"/><rect x="165" y="109" width="70" height="5" rx="2.5" fill="#34d27c"/>
+ <g id="hill"><path d="M12 108V74q10-22 26-14 12-18 26 2 14 6 20 46z" fill="#9a8466"/><path d="M38 60q12-18 26 2-10-2-18 8z" fill="#c2ad8c"/></g>
+ <use href="#hill" transform="translate(400 0) scale(-1 1)"/>
+ <path d="M86 75H314" stroke="#b8ae98" stroke-width="2" stroke-dasharray="5 6"/>
+ <path id="strail" fill="none" stroke="#c99a35" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+ <g id="sw"><circle r="11" fill="#c99a35" opacity=".35"/><circle r="7" fill="#c99a35" stroke="#fff" stroke-width="2.5"/></g>
+ <g font-family="Manrope,sans-serif" font-weight="800" font-size="15" text-anchor="middle"><text class="ss" x="48" y="130" fill="#f4efe2"></text><text class="ss" x="352" y="130" fill="#f4efe2"></text><text class="ss" x="200" y="26" fill="#6fe0a0" font-size="13"></text></g>
+</svg>
+<div class="sc"><button type="button" id="sm" aria-label="−">−</button><div class="n"><b id="sl"></b><small id="sd"></small></div><button type="button" class="p" id="sp"></button></div>
+<div class="pips" id="pips"></div><div id="sdn"></div></div>`;
+function saiUI(){
+ const L=T[lang];if(!$('sl'))return;
+ $('sl').textContent=sai+' / 7';
+ $('sd').textContent=sai%2?`${L.safa} → ${L.marwa}`:`${L.marwa} → ${L.safa}`;
+ $('sp').textContent=saiDone?L.reset:L.lapNext;$('sm').disabled=sai===1&&!saiDone;
+ $('pips').innerHTML=Array.from({length:7},(x,i)=>`<i class="${i+1<sai||saiDone?'on':i+1===sai?'cur':''}"></i>`).join('');
+ $('sdn').innerHTML=saiDone?`<div class="sdone">${L.saiDone}</div>`:'';
+ document.querySelectorAll('.ss').forEach((e,i)=>e.textContent=[L.safa,L.marwa,L.green][i]);
+ st0=performance.now();
+}
+let st0=performance.now(),sraf=0;
+function sloop(t){sraf=0;const sw=$('sw');if(!sw||view!=='umra'||document.hidden)return;
+ const p=reduce?.5:((t-st0)%9000)/9000,a=sai%2?86:314,b=sai%2?314:86,x=a+(b-a)*p;
+ sw.setAttribute('transform',`translate(${x.toFixed(1)} 75)`);$('strail').setAttribute('d',`M${a} 75H${x.toFixed(1)}`);
+ if(!reduce)sraf=requestAnimationFrame(sloop)}
+function ushow(i,jump){
+ const changed=i!==ucur;ucur=i;sv('ustep',i);const u=U[i],L=T[lang];
+ U.forEach((x,j)=>{const b=$('u'+j);if(b){b.setAttribute('aria-selected',j===i);b.classList.toggle('done',!!udone[j])}});
+ $('ucnt').textContent=i+1;$('uttl').textContent=u.t[lang];$('usub').textContent=u.s[lang];
+ let h='';
+ if(u.no)h+=`<ul class="ul no"><li class="lh">${L.forb}</li>${u.no[lang].map(x=>`<li>${x}</li>`).join('')}</ul><ul class="ul ok"><li class="lh">${L.allow}</li>${u.ok[lang].map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ if(u.b)h+=`<ul class="ul">${u.b[lang].map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ if(u.kind==='tawaf')h+=`<a class="go" href="#tawaf" id="goT"><span>${L.toT}</span><i>›</i></a>`;
+ if(u.kind==='sai')h+=SAI;
+ if(u.n)h+=`<div class="note"><b>${L.note}</b>${u.n[lang]}</div>`;
+ if(u.d)h+=u.d.map(dcard).join('');
+ $('ubody').innerHTML=h;
+ $('umark').textContent=udone[i]?'✓ '+L.marked:L.mark;$('umark').setAttribute('aria-pressed',!!udone[i]);
+ if(u.kind==='sai'){saiUI();if(!sraf)sraf=requestAnimationFrame(sloop)}
+ $('goT')?.addEventListener('click',()=>sv('from','umra'));
+ if(view==='umra'){$('prev').disabled=i===0;$('nx').textContent=i===U.length-1?L.finU:L.nextS;$('nn').textContent=i===U.length-1?'':`${i+2}/${U.length}`}
+ if(jump&&changed){buzz();const y=$('ustep').getBoundingClientRect().top;if(y<0||y>innerHeight*.6)$('ustep').scrollIntoView()}
+}
+$('usteps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ushow(+b.id.slice(1),true)});
+$('umark').onclick=()=>{setDone(ucur,!udone[ucur]);buzz();ushow(ucur,false)};
+$('ubody').addEventListener('click',e=>{
+ if(e.target.id==='sp'){buzz();if(saiDone){saiDone=false;sai=1}else if(sai<7)sai++;else{saiDone=true;setDone(ucur,true);$('umark').textContent='✓ '+T[lang].marked;$('umark').setAttribute('aria-pressed',true)}sv('sai',sai);sv('saidone',saiDone?'1':'0');saiUI()}
+ if(e.target.id==='sm'){if(saiDone)saiDone=false;else if(sai>1)sai--;sv('sai',sai);sv('saidone',saiDone?'1':'0');saiUI()}});
+$('u2c').onclick=()=>$('ov2').classList.remove('on');
+$('ov2').onclick=e=>{if(e.target===$('ov2'))$('ov2').classList.remove('on')};
+$('u2a').onclick=()=>{$('ov2').classList.remove('on');udone=[];sai=1;saiDone=false;sv('udone','');sv('sai',1);sv('saidone','0');ushow(0,false);scrollTo(0,0)};
+$('toU').onclick=()=>{ov.classList.remove('on');setDone(4,true);location.hash='umra';ushow(5,false)};
+{let ux=0,uy=0,ut=0;
+$('ustep').addEventListener('touchstart',e=>{const t=e.touches[0];ux=t.clientX;uy=t.clientY;ut=Date.now()},{passive:true});
+$('ustep').addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-ux,dy=t.clientY-uy;
+ if(Date.now()-ut<700&&Math.abs(dx)>70&&Math.abs(dy)<Math.abs(dx)*.5){if(dx<0&&ucur<U.length-1)ushow(ucur+1,true);if(dx>0&&ucur>0)ushow(ucur-1,true)}},{passive:true});}
+
+/* views */
+function route(keep){
+ const h=location.hash.slice(1);const v=h==='umra'||h==='tawaf'?h:'home';const was=view;view=v;
+ document.body.dataset.v=v;const L=T[lang];
+ $('tt').textContent=v==='umra'?L.vu:v==='tawaf'?L.vt:'';
+ if(v==='tawaf'){show(cur,false);if(run&&!raf){t0=performance.now()-paused*LOOP;last=performance.now();raf=requestAnimationFrame(tick)}}
+ if(v==='umra'){ushow(ucur,false);if(!sraf)sraf=requestAnimationFrame(sloop)}
+ if(!keep&&was!==v)scrollTo(0,0);
+}
+addEventListener('hashchange',()=>route(false));
+$('back').onclick=()=>{location.hash='home'};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#names"]');if(a){e.preventDefault();$('names').scrollIntoView()}});
 applyLang();
 setRun(run);
 show(cur,false);
 tick(performance.now());
+route(true);
 
 /* install */
 let dp=null;const io=$('io'),inst=$('inst');

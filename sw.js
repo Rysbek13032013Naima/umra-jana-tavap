@@ -1,5 +1,5 @@
 // Офлайн режим: бетти жана шрифттерди телефондо сактайт.
-const V = 'tawaf-v4';
+const V = 'tawaf-v5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
 
 self.addEventListener('install', e => {
