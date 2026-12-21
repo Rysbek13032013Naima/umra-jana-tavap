@@ -30,7 +30,9 @@ header{background:var(--night);color:#f3efe4;padding-top:max(18px,env(safe-area-
 .brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
 h1{font-weight:800;font-size:clamp(26px,7vw,46px);line-height:1.05;margin:0}
 .seg{flex:none;display:flex;border:1px solid #3b3a35;border-radius:999px;padding:3px;gap:2px}
-.seg button{min-height:40px;min-width:48px;padding:0 10px;border:0;border-radius:999px;background:none;color:#cfc9b8;font-weight:800;font-size:13px;cursor:pointer}
+.seg button{display:flex;align-items:center;gap:6px;min-height:40px;min-width:44px;padding:0 10px 0 8px;border:0;border-radius:999px;background:none;color:#cfc9b8;font-weight:800;font-size:13px;cursor:pointer}
+.fl{width:22px;height:15px;border-radius:3px;flex:none;box-shadow:0 0 0 1px #0004}
+@media(max-width:420px){.seg button span{display:none}.seg button{padding:0 9px}.fl{width:26px;height:18px}}
 .seg button[aria-pressed=true]{background:#f3efe4;color:#141414}
 .hrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .chip.inst{background:var(--gold);color:#141414;border-color:var(--gold);cursor:pointer;font-weight:800}
@@ -126,7 +128,7 @@ footer{background:var(--night);color:#cfc9b8;font-size:14px;padding-top:28px;pad
 <body>
 <header class="pad">
  <div class="wrap">
-  <div class="brand"><h1 data-i="h1">Тавап дубалары</h1><div class="seg" id="lang" role="group" aria-label="Тил / Язык / Language"><button type="button" data-l="ky" lang="ky">КЫР</button><button type="button" data-l="ru" lang="ru">РУС</button><button type="button" data-l="en" lang="en">ENG</button></div></div>
+  <div class="brand"><h1 data-i="h1">Тавап дубалары</h1><div class="seg" id="lang" role="group" aria-label="Тил / Язык / Language"><button type="button" data-l="ky" lang="ky" aria-label="Кыргызча" title="Кыргызча"><svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e8112d"/><circle cx="15" cy="10" r="5.6" fill="none" stroke="#ffef00" stroke-width="2.2" stroke-dasharray="1 .76"/><circle cx="15" cy="10" r="4" fill="#ffef00"/><circle cx="15" cy="10" r="2.5" fill="#e8112d"/><path d="M12.7 9.2q2.3-1.6 4.6 0M12.7 10.8q2.3 1.6 4.6 0M14.2 7.6v4.8M15.8 7.6v4.8" fill="none" stroke="#ffef00" stroke-width=".5"/></svg><span>КЫР</span></button><button type="button" data-l="ru" lang="ru" aria-label="Русский" title="Русский"><svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039a6"/><rect y="13.33" width="30" height="6.67" fill="#d52b1e"/></svg><span>РУС</span></button><button type="button" data-l="en" lang="en" aria-label="English" title="English"><svg class="fl" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg><span>ENG</span></button></div></div>
   <p data-i="intro">7 айлампа — 7 максат. Төмөнкү баскыч менен же экранды капталга сүрүп айлампа алмаштырыңыз.</p>
   <div class="hrow"><button class="chip inst" id="inst" type="button" hidden data-i="inst">Орнотуу</button><a class="chip" href="#names" data-i="names">Аттар</a></div>
  </div>
